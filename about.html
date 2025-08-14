@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CraveHub</title>
+    <link rel="icon" type="image/png" href="logo (2).png">
+    <link rel="shortcut icon" type="image/png" href="logo (2).png">
+    <link rel="apple-touch-icon" href="logo (2).png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(135deg, #ff5722, #ff9800);
+            color: white;
+            padding: 100px 0 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .about-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            padding: 80px 0;
+        }
+        
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff5722, #ff9800);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .story-text h3 {
+            font-size: 1.8rem;
+            color: #ff5722;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .story-image {
+            text-align: center;
+            font-size: 8rem;
+            opacity: 0.8;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,87,34,0.2);
+            border-color: #ff5722;
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            color: #ff5722;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 3rem auto 0 auto;
+            padding: 0 20px;
+        }
+        
+        .stat-item {
+            padding: 30px 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ff5722;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        /* Rating Section */
+        .rating-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .rating-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .rating-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .rating-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+        
+        .rating-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .rating-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 30px;
+            border: 3px solid #e0e0e0;
+            border-radius: 50px;
+            background: white;
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 140px;
+        }
+        
+        .rating-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+        
+        .rating-btn:hover::before {
+            left: 100%;
+        }
+        
+        .like-btn:hover {
+            border-color: #4caf50;
+            background: #e8f5e8;
+            color: #2e7d32;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+        
+        .like-btn.active {
+            border-color: #4caf50;
+            background: #4caf50;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .dislike-btn:hover {
+            border-color: #f44336;
+            background: #ffebee;
+            color: #c62828;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.3);
+        }
+        
+        .dislike-btn.active {
+            border-color: #f44336;
+            background: #f44336;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+        
+        .rating-icon {
+            font-size: 1.5rem;
+        }
+        
+        .rating-count {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            min-width: 20px;
+        }
+        
+        .rating-btn.active .rating-count {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .rating-stats {
+            margin-top: 2rem;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        
+        .total-ratings {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #ff5722, #ff9800);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: white;
+            color: #ff5722;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+        
+        .contact-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: #ff5722;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-item p {
+            color: #666;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .story-image {
+                font-size: 6rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+            
+            /* Mobile Rating Section */
+            .rating-content h2 {
+                font-size: 2rem;
+            }
+            
+            .rating-buttons {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .rating-btn {
+                min-width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo">
+                <img src="logo (2).png" alt="CraveHub" class="logo-image">
+                <span>CraveHub</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#menu">Menu</a>
+                <a href="about.html" class="active">About</a>
+                <a href="cart.html">Cart</a>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <span class="user-greeting" id="user-greeting">Hello, User!</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </nav>
+            <div class="basket-container" id="basket-container">
+                <span class="basket-icon" id="basket-icon">🛒</span>
+                <span class="basket-badge" id="basket-badge"></span>
+                <div class="cart-dropdown" id="cart-dropdown" style="display:none;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <h1>About CraveHub</h1>
+                <p>Bringing delicious food to your doorstep, one craving at a time. We're passionate about connecting food lovers with their favorite restaurants and discovering new culinary adventures.</p>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section class="about-content">
+            <div class="about-section">
+                <h2 class="section-title">Our Story</h2>
+                <div class="story-content">
+                    <div class="story-text">
+                        <h3>Born from a Simple Idea</h3>
+                        <p>Great food should be just a click away. CraveHub started when our founders realized that finding and ordering quality food online was often complicated and time-consuming.</p>
+                        <p>We set out to create a platform that puts the joy back into food discovery and delivery. Today, we're proud to serve thousands of hungry customers across Tamil Nadu, partnering with the best local restaurants to bring authentic flavors straight to your door.</p>
+                    </div>
+                    <div class="story-image">🍽️</div>
+                </div>
+            </div>
+
+            <!-- Our Mission -->
+            <div class="about-section">
+                <h2 class="section-title">Our Mission</h2>
+                <div class="story-content">
+                    <div class="story-image">🚀</div>
+                    <div class="story-text">
+                        <h3>Making Great Food Accessible</h3>
+                        <p>To make great food accessible to everyone, everywhere. We believe that a delicious meal has the power to bring people together, create memories, and brighten any day.</p>
+                        <p>Our mission is to bridge the gap between talented chefs and food enthusiasts, ensuring that every craving is satisfied with just a few taps.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="about-section">
+                <h2 class="section-title">Why Choose CraveHub?</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🚀</div>
+                        <h3>Lightning Fast Delivery</h3>
+                        <p>Fresh, hot meals delivered in under 30 minutes</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🍴</div>
+                        <h3>Curated Restaurant Partners</h3>
+                        <p>Hand-picked restaurants serving authentic, quality food</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">📍</div>
+                        <h3>Hyperlocal Focus</h3>
+                        <p>Supporting local businesses across Tamil Nadu</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💝</div>
+                        <h3>Customer First</h3>
+                        <p>24/7 support and satisfaction guarantee</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🌟</div>
+                        <h3>Fresh Ingredients</h3>
+                        <p>Partners committed to using only the freshest ingredients</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">📱</div>
+                        <h3>Seamless Experience</h3>
+                        <p>Easy ordering, real-time tracking, and secure payments</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Project Rating Section -->
+        <section class="rating-section">
+            <div class="rating-content">
+                <h2>How do you like CraveHub?</h2>
+                <p>Your feedback helps us improve our service!</p>
+                <div class="rating-buttons">
+                    <button class="rating-btn like-btn" id="like-btn">
+                        <span class="rating-icon">👍</span>
+                        <span class="rating-text">Like</span>
+                        <span class="rating-count" id="like-count">0</span>
+                    </button>
+                    <button class="rating-btn dislike-btn" id="dislike-btn">
+                        <span class="rating-icon">👎</span>
+                        <span class="rating-text">Dislike</span>
+                        <span class="rating-count" id="dislike-count">0</span>
+                    </button>
+                </div>
+                <div class="rating-stats">
+                    <div class="total-ratings">
+                        Total Ratings: <span id="total-ratings">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Satisfy Your Cravings?</h2>
+                <p>Join thousands of food lovers who trust CraveHub for their daily dose of deliciousness. Start your food journey today!</p>
+                <div class="cta-buttons">
+                    <a href="index.html#menu" class="cta-btn">
+                        <span>Order Now</span>
+                        <span>🍕</span>
+                    </a>
+                    <a href="login.html" class="cta-btn">
+                        <span>Join CraveHub</span>
+                        <span>🚀</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="contact-section">
+            <div class="contact-content">
+                <h2 class="section-title">Get in Touch</h2>
+                <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">Have questions? We'd love to hear from you!</p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email Us</h3>
+                        <p>gokulr3016@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <h3>Call Us</h3>
+                        <p>+91 8610417662</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo (2).png" alt="CraveHub" style="height: 40px; margin-right: 10px;">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #ff5722;">CraveHub</span>
+                    </div>
+                    <p style="margin-top: 1rem; color: #666;">Bringing delicious food to your doorstep, one craving at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="index.html" style="color: #666; text-decoration: none;">Home</a></li>
+                        <li><a href="index.html#menu" style="color: #666; text-decoration: none;">Menu</a></li>
+                        <li><a href="about.html" style="color: #666; text-decoration: none;">About</a></li>
+                        <li><a href="cart.html" style="color: #666; text-decoration: none;">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div style="display: flex; gap: 15px; margin-top: 1rem;">
+                        <a href="#" style="font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease;" 
+                           onmouseover="this.style.transform='scale(1.2)'" 
+                           onmouseout="this.style.transform='scale(1)'">📘</a>
+                        <a href="https://www.instagram.com/gokulr_30?igsh=NTU5ODgyMDNhanJr" 
+                           target="_blank" 
+                           style="font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease;" 
+                           onmouseover="this.style.transform='scale(1.2)'" 
+                           onmouseout="this.style.transform='scale(1)'">📷</a>
+                        <a href="#" style="font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease;" 
+                           onmouseover="this.style.transform='scale(1.2)'" 
+                           onmouseout="this.style.transform='scale(1)'">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CraveHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Update cart badges on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.cartSystem) {
+                window.cartSystem.updateAllBadges();
+            }
+        });
+
+        // Add active class styling
+        const style = document.createElement('style');
+        style.textContent = `
+            .nav-links a.active {
+                color: var(--primary-color) !important;
+                font-weight: 700;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Like/Dislike System
+        class RatingSystem {
+            constructor() {
+                this.storageKey = 'cravehub_ratings';
+                this.userChoiceKey = 'cravehub_user_choice';
+                this.init();
+            }
+
+            init() {
+                this.loadRatings();
+                this.setupEventListeners();
+                this.updateDisplay();
+            }
+
+            loadRatings() {
+                const saved = localStorage.getItem(this.storageKey);
+                this.ratings = saved ? JSON.parse(saved) : { likes: 0, dislikes: 0 };
+                
+                const userChoice = localStorage.getItem(this.userChoiceKey);
+                this.userChoice = userChoice || null; // 'like', 'dislike', or null
+            }
+
+            saveRatings() {
+                localStorage.setItem(this.storageKey, JSON.stringify(this.ratings));
+                localStorage.setItem(this.userChoiceKey, this.userChoice || '');
+            }
+
+            setupEventListeners() {
+                const likeBtn = document.getElementById('like-btn');
+                const dislikeBtn = document.getElementById('dislike-btn');
+
+                likeBtn.addEventListener('click', () => this.handleLike());
+                dislikeBtn.addEventListener('click', () => this.handleDislike());
+            }
+
+            handleLike() {
+                if (this.userChoice === 'like') {
+                    // User is removing their like
+                    this.ratings.likes--;
+                    this.userChoice = null;
+                } else {
+                    // User is liking (and possibly changing from dislike)
+                    if (this.userChoice === 'dislike') {
+                        this.ratings.dislikes--;
+                    }
+                    this.ratings.likes++;
+                    this.userChoice = 'like';
+                }
+                
+                this.saveRatings();
+                this.updateDisplay();
+                this.showFeedback('like');
+            }
+
+            handleDislike() {
+                if (this.userChoice === 'dislike') {
+                    // User is removing their dislike
+                    this.ratings.dislikes--;
+                    this.userChoice = null;
+                } else {
+                    // User is disliking (and possibly changing from like)
+                    if (this.userChoice === 'like') {
+                        this.ratings.likes--;
+                    }
+                    this.ratings.dislikes++;
+                    this.userChoice = 'dislike';
+                }
+                
+                this.saveRatings();
+                this.updateDisplay();
+                this.showFeedback('dislike');
+            }
+
+            updateDisplay() {
+                const likeBtn = document.getElementById('like-btn');
+                const dislikeBtn = document.getElementById('dislike-btn');
+                const likeCount = document.getElementById('like-count');
+                const dislikeCount = document.getElementById('dislike-count');
+                const totalRatings = document.getElementById('total-ratings');
+
+                // Update counts
+                likeCount.textContent = this.ratings.likes;
+                dislikeCount.textContent = this.ratings.dislikes;
+                totalRatings.textContent = this.ratings.likes + this.ratings.dislikes;
+
+                // Update button states
+                likeBtn.classList.toggle('active', this.userChoice === 'like');
+                dislikeBtn.classList.toggle('active', this.userChoice === 'dislike');
+            }
+
+            showFeedback(type) {
+                const btn = document.getElementById(type === 'like' ? 'like-btn' : 'dislike-btn');
+                
+                // Create and show a temporary feedback message
+                const feedback = document.createElement('div');
+                feedback.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'like' ? '#4caf50' : '#f44336'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    z-index: 1000;
+                    font-weight: 600;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                if (this.userChoice === type) {
+                    feedback.textContent = `Thanks for your ${type}! 👍`;
+                } else if (this.userChoice === null) {
+                    feedback.textContent = `${type.charAt(0).toUpperCase() + type.slice(1)} removed`;
+                } else {
+                    feedback.textContent = `Changed to ${type}`;
+                }
+
+                document.body.appendChild(feedback);
+
+                // Add animation styles
+                const animationStyle = document.createElement('style');
+                animationStyle.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(animationStyle);
+
+                // Remove feedback after 3 seconds
+                setTimeout(() => {
+                    feedback.remove();
+                    animationStyle.remove();
+                }, 3000);
+            }
+        }
+
+        // Initialize the rating system when page loads
+        if (document.getElementById('like-btn')) {
+            new RatingSystem();
+        }
+
+        // Authentication State Management
+        function checkAuthenticationState() {
+            const user = localStorage.getItem('cravehub_user');
+            const loginLink = document.getElementById('login-link');
+            const userMenu = document.getElementById('user-menu');
+            const userGreeting = document.getElementById('user-greeting');
+            
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    // Hide login button, show user menu
+                    loginLink.style.display = 'none';
+                    userMenu.style.display = 'flex';
+                    
+                    // Update greeting with user's first name
+                    if (userData.firstName) {
+                        userGreeting.textContent = `Hello, ${userData.firstName}!`;
+                    } else if (userData.email) {
+                        userGreeting.textContent = `Hello, ${userData.email.split('@')[0]}!`;
+                    } else {
+                        userGreeting.textContent = 'Hello, User!';
+                    }
+                } catch (e) {
+                    // Invalid user data, clear it
+                    localStorage.removeItem('cravehub_user');
+                    showLoginButton();
+                }
+            } else {
+                showLoginButton();
+            }
+        }
+
+        function showLoginButton() {
+            const loginLink = document.getElementById('login-link');
+            const userMenu = document.getElementById('user-menu');
+            
+            loginLink.style.display = 'inline-block';
+            userMenu.style.display = 'none';
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('cravehub_user');
+            showLoginButton();
+            
+            // Show logout confirmation
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4caf50;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            `;
+            feedback.textContent = 'Logged out successfully!';
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => feedback.remove(), 3000);
+        }
+
+        // Setup logout button
+        document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+        // Check authentication state on page load
+        checkAuthenticationState();
+
+        // Listen for storage changes (when user logs in from another tab)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'cravehub_user') {
+                checkAuthenticationState();
+            }
+        });
+    </script>
+</body>
+</html>

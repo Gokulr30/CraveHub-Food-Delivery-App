@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CraveHub</title>
+  <link rel="icon" type="image/png" href="logo (2).png">
+  <link rel="shortcut icon" type="image/png" href="logo (2).png">
+  <link rel="apple-touch-icon" href="logo (2).png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #ff5722;
+      --primary-dark: #212121;
+      --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-gradient-dark: linear-gradient(135deg, #232526 0%, #414345 100%);
+      --card-bg: #fff;
+      --card-bg-dark: #232526;
+      --input-bg: #f6f6f6;
+      --input-bg-dark: #2c2c2c;
+      --input-border: #ddd;
+      --input-border-focus: #ff5722;
+      --input-border-focus-dark: #ffab91;
+      --text-color: #333;
+      --text-color-dark: #fff;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-dark: 0 4px 24px rgba(0,0,0,0.40);
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Poppins', 'Roboto', Arial, sans-serif;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.5s;
+    }
+    body.dark-mode {
+      background: var(--bg-gradient-dark);
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 40px 32px 32px 32px;
+      animation: fadeIn 0.8s cubic-bezier(.4,0,.2,1);
+      transition: background 0.5s, box-shadow 0.5s;
+      position: relative;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    body.dark-mode .auth-container {
+      background: var(--card-bg-dark);
+      box-shadow: var(--shadow-dark);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: none; }
+    }
+    .auth-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 18px;
+      color: var(--primary-color);
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: color 0.5s;
+    }
+    body.dark-mode .auth-title {
+      color: #ffab91;
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 16px 50px 16px 50px;
+      border-radius: 12px;
+      border: 2px solid var(--input-border);
+      background: var(--input-bg);
+      font-size: 1rem;
+      color: var(--text-color);
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 500;
+    }
+    .input-group input:focus {
+      border-color: var(--input-border-focus);
+      box-shadow: 0 2px 0 0 var(--input-border-focus);
+      background: #fff;
+    }
+    body.dark-mode .input-group input {
+      background: var(--input-bg-dark);
+      color: var(--text-color-dark);
+      border-color: #444;
+    }
+    body.dark-mode .input-group input:focus {
+      border-color: var(--input-border-focus-dark);
+      box-shadow: 0 2px 0 0 var(--input-border-focus-dark);
+      background: #232526;
+    }
+    .input-group .input-icon {
+      position: absolute;
+      left: 18px;
+      font-size: 1.3rem;
+      color: #bbb;
+      pointer-events: none;
+      transition: color 0.3s;
+      z-index: 2;
+    }
+    .input-group input:focus ~ .input-icon {
+      color: var(--primary-color);
+    }
+    .auth-form button {
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 16px auto 8px auto;
+      display: block;
+      width: 100%;
+      max-width: 200px;
+      box-shadow: 0 4px 15px rgba(255,87,34,0.25);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .auth-form button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s;
+    }
+    
+    .auth-form button:hover::before {
+      left: 100%;
+    }
+    
+    .auth-form button:hover {
+      background: linear-gradient(135deg, #e64a19, #f57c00);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255,87,34,0.35);
+    }
+    
+    .auth-form button:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 15px rgba(255,87,34,0.25);
+    }
+    .auth-switch {
+      text-align: center;
+      margin-top: 14px;
+      color: #555;
+      font-size: 1rem;
+    }
+    .auth-switch a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .auth-switch a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: width 0.3s;
+      position: absolute;
+      left: 0; bottom: -2px;
+    }
+    .auth-switch a:hover {
+      color: #e64a19;
+    }
+    .auth-switch a:hover::after {
+      width: 100%;
+    }
+    .error-msg {
+      color: #d32f2f;
+      font-size: 0.98rem;
+      text-align: center;
+      margin-top: -10px;
+      margin-bottom: 8px;
+    }
+    .success-msg {
+      color: #388e3c;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .toggle-mode-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: #ff5722;
+      cursor: pointer;
+      transition: color 0.3s;
+      z-index: 10;
+    }
+    .toggle-mode-btn:hover { color: #e64a19; }
+    
+    /* Auth Logo Styling */
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 87, 34, 0.1);
+    }
+    
+    .auth-logo-image {
+      height: 60px;
+      width: auto;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+      margin-bottom: 8px;
+    }
+    
+    .auth-brand-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 0;
+      letter-spacing: 1px;
+      transition: color 0.5s;
+    }
+    
+    body.dark-mode .auth-brand-name {
+      color: #ffab91;
+    }
+    
+    .auth-logo:hover .auth-logo-image {
+      transform: scale(1.05);
+    }
+    
+    body.dark-mode .auth-logo {
+      border-bottom: 1px solid rgba(255, 171, 145, 0.2);
+    }
+    @media (max-width: 600px) {
+      .auth-container {
+        max-width: 95vw;
+        margin: 10px auto;
+        padding: 32px 24px 24px 24px;
+      }
+      .auth-title { 
+        font-size: 1.8rem; 
+        margin-bottom: 24px;
+      }
+      .auth-form button { 
+        font-size: 1rem;
+        max-width: 100%;
+      }
+      .input-group input {
+        padding: 14px 45px 14px 45px;
+        font-size: 0.95rem;
+      }
+      .input-group .input-icon {
+        left: 15px;
+        font-size: 1.2rem;
+      }
+      .auth-logo-image {
+        height: 50px;
+      }
+      .auth-brand-name {
+        font-size: 1.7rem;
+      }
+    }
+    @media (max-width: 400px) {
+      .auth-container { 
+        padding: 24px 16px 16px 16px; 
+        margin: 5px;
+      }
+      .auth-title { 
+        font-size: 1.6rem; 
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <button class="toggle-mode-btn" id="toggle-mode" title="Toggle light/dark mode">🌙</button>
+    
+    <!-- Logo Section -->
+    <div class="auth-logo">
+      <img src="logo (2).png" alt="CraveHub" class="auth-logo-image">
+      <h1 class="auth-brand-name">CraveHub</h1>
+    </div>
+    
+    <div id="login-section">
+      <div class="auth-title">Login</div>
+      <form class="auth-form" id="login-form">
+        <div class="input-group">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <span class="input-icon">👤</span>
+        </div>
+        <div class="input-group">
+          <input type="password" id="login-password" placeholder="Password" required>
+          <span class="input-icon">🔒</span>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      <div class="auth-switch">Don't have an account? <a id="show-signup" href="#">Sign up</a></div>
+      <div class="error-msg" id="login-error"></div>
+    </div>
+    <div id="signup-section" style="display:none;">
+      <div class="auth-title">Sign Up</div>
+      <form class="auth-form" id="signup-form">
+        <div id="signup-step-email">
+          <div class="input-group">
+            <input type="text" id="signup-firstname" placeholder="Enter your first name" required>
+            <span class="input-icon">👤</span>
+          </div>
+          <div class="input-group">
+            <input type="text" id="signup-lastname" placeholder="Enter your last name" required>
+            <span class="input-icon">👤</span>
+          </div>
+          <div class="input-group">
+            <input type="email" id="signup-email" placeholder="Enter your email" required>
+            <span class="input-icon">📧</span>
+          </div>
+          <button type="button" id="signup-next">Next</button>
+        </div>
+        <div id="signup-step-password" style="display:none;">
+          <div class="input-group">
+            <input type="password" id="signup-password" placeholder="Create password" required>
+            <span class="input-icon">🔒</span>
+          </div>
+          <div class="input-group">
+            <input type="password" id="signup-password2" placeholder="Re-enter password" required>
+            <span class="input-icon">🔒</span>
+          </div>
+          <button type="submit">Sign Up</button>
+        </div>
+      </form>
+      <div class="auth-switch">Already have an account? <a id="show-login" href="#">Login</a></div>
+      <div class="error-msg" id="signup-error"></div>
+      <div class="success-msg" id="signup-success"></div>
+    </div>
+  </div>
+  <script>
+    // Light/Dark mode toggle
+    const modeBtn = document.getElementById('toggle-mode');
+    modeBtn.onclick = function() {
+      document.body.classList.toggle('dark-mode');
+      modeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    };
+    // Switch between login and signup
+    document.getElementById('show-signup').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('signup-section').style.display = 'block';
+    };
+    document.getElementById('show-login').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('signup-section').style.display = 'none';
+      document.getElementById('login-section').style.display = 'block';
+    };
+    // Signup step: name & email -> password
+    document.getElementById('signup-next').onclick = function() {
+      var firstName = document.getElementById('signup-firstname').value.trim();
+      var lastName = document.getElementById('signup-lastname').value.trim();
+      var email = document.getElementById('signup-email').value.trim();
+      var error = document.getElementById('signup-error');
+      error.textContent = '';
+      
+      if (!firstName) {
+        error.textContent = 'Please enter your first name.';
+        document.getElementById('signup-firstname').focus();
+        return;
+      }
+      if (!lastName) {
+        error.textContent = 'Please enter your last name.';
+        document.getElementById('signup-lastname').focus();
+        return;
+      }
+      if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        error.textContent = 'Please enter a valid email address.';
+        document.getElementById('signup-email').focus();
+        return;
+      }
+      document.getElementById('signup-step-email').style.display = 'none';
+      document.getElementById('signup-step-password').style.display = 'block';
+    };
+    // Signup submit
+    document.getElementById('signup-form').onsubmit = function(e) {
+      e.preventDefault();
+      var pass1 = document.getElementById('signup-password').value;
+      var pass2 = document.getElementById('signup-password2').value;
+      var error = document.getElementById('signup-error');
+      var success = document.getElementById('signup-success');
+      error.textContent = '';
+      success.textContent = '';
+      if (pass1.length < 5) {
+        error.textContent = 'Password must be at least 5 characters.';
+        return;
+      }
+      if (pass1 !== pass2) {
+        error.textContent = 'Passwords do not match.';
+        return;
+      }
+      // Save to localStorage (demo only)
+      var firstName = document.getElementById('signup-firstname').value.trim();
+      var lastName = document.getElementById('signup-lastname').value.trim();
+      var email = document.getElementById('signup-email').value.trim();
+      localStorage.setItem('cravehub_user', JSON.stringify({ 
+        firstName: firstName, 
+        lastName: lastName, 
+        email: email, 
+        password: pass1 
+      }));
+      success.textContent = 'Signup successful! Redirecting...';
+      setTimeout(function() { 
+        // Redirect to the previous page or index.html
+        const returnUrl = sessionStorage.getItem('returnUrl') || 'index.html';
+        sessionStorage.removeItem('returnUrl');
+        window.location.href = returnUrl;
+      }, 1200);
+    };
+    // Login submit
+    document.getElementById('login-form').onsubmit = function(e) {
+      e.preventDefault();
+      var email = document.getElementById('login-email').value.trim();
+      var pass = document.getElementById('login-password').value;
+      var error = document.getElementById('login-error');
+      error.textContent = '';
+      var user = JSON.parse(localStorage.getItem('cravehub_user') || '{}');
+      if (!user.email || !user.password) {
+        error.textContent = 'No account found. Please sign up.';
+        return;
+      }
+      if (user.email !== email || user.password !== pass) {
+        error.textContent = 'Invalid email or password.';
+        return;
+      }
+      window.location.href = 'index.html';
+    };
+  </script>
+</body>
+</html> 

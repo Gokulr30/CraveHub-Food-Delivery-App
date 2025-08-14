@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - CraveHub</title>
+    <link rel="icon" type="image/png" href="logo (2).png">
+    <link rel="shortcut icon" type="image/png" href="logo (2).png">
+    <link rel="apple-touch-icon" href="logo (2).png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .payment-section { max-width: 600px; margin: 40px auto; padding: 30px; background: #fff; border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .payment-title { text-align: center; font-size: 2.5rem; margin-bottom: 10px; color: #333; }
+        .cart-summary { text-align: center; margin-bottom: 30px; padding: 15px; background: linear-gradient(135deg, #ff5722, #ff9800); color: white; border-radius: 12px; }
+        .cart-value { font-size: 1.8rem; font-weight: 700; }
+        .cart-items-count { font-size: 1rem; opacity: 0.9; margin-top: 5px; }
+        
+        .payment-options { margin: 30px 0; }
+        .payment-option { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 20px; 
+            padding: 15px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+        .payment-option:hover { border-color: #ff5722; background: #fff5f5; }
+        .payment-option.selected { border-color: #ff5722; background: #fff5f5; box-shadow: 0 4px 12px rgba(255, 87, 34, 0.2); }
+        .payment-option input[type="radio"] { accent-color: #ff5722; width: 20px; height: 20px; margin: 0; }
+        .payment-option label { font-weight: 600; font-size: 1.1rem; cursor: pointer; flex: 1; }
+        .payment-icon { font-size: 1.5rem; }
+        
+        /* UPI Apps */
+        .upi-apps { display: none; margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 12px; }
+        .upi-apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; }
+        .upi-app { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 8px; 
+            padding: 15px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .upi-app:hover { border-color: #ff5722; transform: translateY(-2px); }
+        .upi-app.selected { border-color: #ff5722; background: #fff5f5; }
+        .upi-app img { width: 50px; height: 50px; border-radius: 12px; }
+        .upi-app span { font-weight: 600; font-size: 0.9rem; text-align: center; }
+        
+        /* Dynamic Forms */
+        .payment-form { display: none; margin: 20px 0; padding: 25px; background: #f8f9fa; border-radius: 12px; border: 2px solid #e3f2fd; }
+        .form-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; color: #1565c0; }
+        .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-weight: 600; margin-bottom: 8px; color: #555; }
+        .form-group input { 
+            padding: 12px 15px; 
+            border: 2px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus { outline: none; border-color: #ff5722; }
+        .form-group input.error { border-color: #f44336; }
+        .error-message { color: #f44336; font-size: 0.85rem; margin-top: 5px; }
+        
+        /* Messages */
+        .payment-message { 
+            display: none; 
+            margin: 20px 0; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #e8f5e8, #f1f8e9); 
+            border: 2px solid #4caf50; 
+            border-radius: 12px; 
+            text-align: center;
+        }
+        .message-icon { font-size: 2rem; margin-bottom: 10px; }
+        .message-text { font-size: 1.1rem; font-weight: 600; color: #2e7d32; margin-bottom: 10px; }
+        .message-subtext { font-size: 0.95rem; color: #388e3c; }
+        
+        /* UPI ID Form */
+        .upi-form { display: none; margin: 20px 0; }
+        .upi-input-group { display: flex; gap: 10px; align-items: end; }
+        .upi-input { flex: 1; }
+        .upi-verify-btn { 
+            padding: 12px 20px; 
+            background: #4caf50; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .upi-verify-btn:hover { background: #45a049; }
+        
+        .pay-btn { 
+            display: block; 
+            width: 100%; 
+            margin: 30px 0 0 0; 
+            background: linear-gradient(135deg, #ff5722, #ff9800); 
+            color: #fff; 
+            border: none; 
+            border-radius: 12px; 
+            padding: 15px 40px; 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+        }
+        .pay-btn:hover { 
+            background: linear-gradient(135deg, #e64a19, #f57c00); 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.4);
+        }
+        .pay-btn:disabled { 
+            background: #ccc; 
+            cursor: not-allowed; 
+            transform: none;
+            box-shadow: none;
+        }
+        
+        @media (max-width: 600px) {
+            .payment-section { padding: 20px; margin: 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .upi-apps-grid { grid-template-columns: repeat(2, 1fr); }
+            .upi-input-group { flex-direction: column; }
+            .upi-verify-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body style="background:#f6f6f6;">
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">C</div>
+                <span>CraveHub</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart <span class="cart-badge" id="cart-badge"></span></a>
+            </nav>
+            <div class="basket-container">
+              <a href="cart.html" style="text-decoration:none;position:relative;">
+                <span class="basket-icon">🛒</span>
+                <span class="basket-badge" id="basket-badge"></span>
+              </a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="payment-section">
+            <h1 class="payment-title">💳 Payment</h1>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <a href="cart.html" style="
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 20px;
+                    background: #f5f5f5;
+                    color: #333;
+                    text-decoration: none;
+                    border-radius: 25px;
+                    font-weight: 600;
+                    transition: all 0.3s ease;
+                    border: 2px solid #e0e0e0;
+                ">
+                    <span>←</span>
+                    <span>Back to Cart</span>
+                </a>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="cart-summary" id="cart-summary">
+                <div class="cart-value" id="cart-value">₹0</div>
+                <div class="cart-items-count" id="cart-items-count">0 items in cart</div>
+            </div>
+            
+            <!-- Order Details -->
+            <div class="order-details" id="order-details" style="margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 12px; border: 2px solid #e3f2fd;">
+                <h3 style="margin-bottom: 15px; color: #1565c0; font-size: 1.2rem;">📋 Order Details</h3>
+                <div id="order-items-list" style="margin-bottom: 15px;"></div>
+                <div id="delivery-address" style="padding: 15px; background: white; border-radius: 8px; border: 1px solid #e0e0e0;">
+                    <h4 style="margin-bottom: 10px; color: #333; font-size: 1rem;">📍 Delivery Address</h4>
+                    <div id="address-display" style="color: #666; line-height: 1.5;"></div>
+                </div>
+            </div>
+            
+            <form id="payment-form">
+                <div class="payment-options">
+                    <!-- UPI Option -->
+                    <div class="payment-option" data-method="upi">
+                        <input type="radio" name="payment-method" id="upi" value="upi">
+                        <span class="payment-icon">📱</span>
+                        <label for="upi">UPI (Google Pay, PhonePe, Amazon Pay)</label>
+                    </div>
+                    
+                    <!-- UPI Apps Selection -->
+                    <div class="upi-apps" id="upi-apps">
+                        <div class="upi-apps-grid">
+                            <div class="upi-app" data-app="googlepay">
+                                <img src="https://i.pinimg.com/736x/be/c2/25/bec2251b35f09cc7b89ed10ac8a06a4a.jpg" alt="Google Pay">
+                                <span>Google Pay</span>
+                            </div>
+                            <div class="upi-app" data-app="phonepe">
+                                <img src="https://i.pinimg.com/736x/79/89/7d/79897d2c376cdff02b919ae54dd4680c.jpg" alt="PhonePe">
+                                <span>PhonePe</span>
+                            </div>
+                            <div class="upi-app" data-app="amazonpay">
+                                <img src="https://i.pinimg.com/736x/36/ff/72/36ff72fc8d310f1353ecb2e5862296ab.jpg" alt="Amazon Pay">
+                                <span>Amazon Pay</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- UPI ID Form -->
+                    <div class="upi-form" id="upi-form">
+                        <div class="form-group">
+                            <label for="upi-id">UPI ID</label>
+                            <div class="upi-input-group">
+                                <input type="text" id="upi-id" class="upi-input" placeholder="Enter your UPI ID (e.g., name@googlepay)">
+                                <button type="button" class="upi-verify-btn">Verify</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wallet Pay Option -->
+                    <div class="payment-option" data-method="wallet">
+                        <input type="radio" name="payment-method" id="wallet" value="wallet">
+                        <span class="payment-icon">👛</span>
+                        <label for="wallet">Wallet Pay</label>
+                    </div>
+                    
+                    <!-- Credit/Debit Card Option -->
+                    <div class="payment-option" data-method="card">
+                        <input type="radio" name="payment-method" id="card" value="card">
+                        <span class="payment-icon">💳</span>
+                        <label for="card">Credit/Debit Card</label>
+                    </div>
+                    
+                    <!-- Card Form -->
+                    <div class="payment-form" id="card-form">
+                        <div class="form-title">💳 Enter Card Details</div>
+                        <div class="form-group">
+                            <label for="cardholder-name">Cardholder Name *</label>
+                            <input type="text" id="cardholder-name" placeholder="Enter name on card" required>
+                            <div class="error-message" id="cardholder-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-number">Card Number *</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            <div class="error-message" id="card-number-error"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry-date">Expiry Date *</label>
+                                <input type="text" id="expiry-date" placeholder="MM/YY" maxlength="5" required>
+                                <div class="error-message" id="expiry-error"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                                <div class="error-message" id="cvv-error"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Net Banking Option -->
+                    <div class="payment-option" data-method="netbanking">
+                        <input type="radio" name="payment-method" id="netbanking" value="netbanking">
+                        <span class="payment-icon">🏦</span>
+                        <label for="netbanking">Net Banking</label>
+                    </div>
+                    
+                    <!-- Cash on Delivery Option -->
+                    <div class="payment-option" data-method="cod">
+                        <input type="radio" name="payment-method" id="cod" value="cod">
+                        <span class="payment-icon">💵</span>
+                        <label for="cod">Cash on Delivery</label>
+                    </div>
+                    
+                    <!-- COD Message -->
+                    <div class="payment-message" id="cod-message">
+                        <div class="message-icon">💵</div>
+                        <div class="message-text">Cash on Delivery</div>
+                        <div class="message-subtext">Please keep cash ready of <span id="cod-amount">₹0</span></div>
+                    </div>
+                </div>
+                
+                <button class="pay-btn" type="submit" id="pay-button">Select Payment Method</button>
+            </form>
+        </section>
+    </main>
+    <script>
+    // Initialize payment page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if cart is empty
+        const cart = JSON.parse(localStorage.getItem('foodsoon_cart') || '[]');
+        if (cart.length === 0) {
+            alert('Your cart is empty. Please add items to your cart first.');
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // Check if order data exists
+        const orderData = JSON.parse(localStorage.getItem('foodsoon_order_data') || '{}');
+        if (!orderData.address) {
+            alert('Please complete your delivery address in the cart first.');
+            window.location.href = 'cart.html';
+            return;
+        }
+        
+        loadCartSummary();
+        setupPaymentHandlers();
+        updateCartBadges();
+        setupCardValidation();
+    });
+
+    // Load cart summary and order details
+    function loadCartSummary() {
+        const cart = JSON.parse(localStorage.getItem('foodsoon_cart') || '[]');
+        const orderData = JSON.parse(localStorage.getItem('foodsoon_order_data') || '{}');
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+        
+        document.getElementById('cart-value').textContent = '₹' + total;
+        document.getElementById('cart-items-count').textContent = `${itemCount} item${itemCount !== 1 ? 's' : ''} in cart`;
+        document.getElementById('cod-amount').textContent = '₹' + total;
+        
+        // Display order items
+        const orderItemsList = document.getElementById('order-items-list');
+        if (cart.length > 0) {
+            orderItemsList.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span style="font-weight: 500;">${item.name} x ${item.qty}</span>
+                    <span style="color: #ff5722; font-weight: 600;">₹${item.price * item.qty}</span>
+                </div>
+            `).join('');
+        }
+        
+        // Display delivery address
+        const addressDisplay = document.getElementById('address-display');
+        if (orderData.address) {
+            const addr = orderData.address;
+            addressDisplay.innerHTML = `
+                <div>${addr.doorNo}${addr.buildingName ? ', ' + addr.buildingName : ''}</div>
+                <div>${addr.streetName}</div>
+                <div>${addr.areaName}, ${addr.city}</div>
+                <div>Pincode: ${addr.pincode}</div>
+            `;
+        } else {
+            addressDisplay.innerHTML = '<span style="color: #f44336;">No delivery address found. Please go back to cart.</span>';
+        }
+        
+        if (itemCount === 0) {
+            document.getElementById('pay-button').textContent = 'Cart is Empty';
+            document.getElementById('pay-button').disabled = true;
+        }
+    }
+
+    // Setup payment method handlers
+    function setupPaymentHandlers() {
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const payButton = document.getElementById('pay-button');
+        let selectedMethod = null;
+        let selectedUPIApp = null;
+
+        // Payment option selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                const method = this.dataset.method;
+                
+                // Update radio selection
+                radio.checked = true;
+                selectedMethod = method;
+                
+                // Update visual selection
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                // Hide all forms/messages
+                hideAllPaymentForms();
+                
+                // Show appropriate form/message
+                handlePaymentMethodChange(method);
+                
+                // Update pay button
+                updatePayButton(method, selectedUPIApp);
+            });
+        });
+
+        // UPI app selection
+        document.querySelectorAll('.upi-app').forEach(app => {
+            app.addEventListener('click', function() {
+                if (selectedMethod === 'upi') {
+                    const appName = this.dataset.app;
+                    selectedUPIApp = appName;
+                    
+                    // Update visual selection
+                    document.querySelectorAll('.upi-app').forEach(a => a.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    // Show UPI ID form
+                    document.getElementById('upi-form').style.display = 'block';
+                    
+                    // Update placeholder based on selected app
+                    const placeholder = getUPIPlaceholder(appName);
+                    document.getElementById('upi-id').placeholder = placeholder;
+                    
+                    // Update pay button
+                    updatePayButton('upi', appName);
+                }
+            });
+        });
+
+        // UPI ID verification
+        document.querySelector('.upi-verify-btn').addEventListener('click', function() {
+            const upiId = document.getElementById('upi-id').value.trim();
+            if (validateUPIId(upiId)) {
+                this.textContent = '✓ Verified';
+                this.style.background = '#4caf50';
+                this.disabled = true;
+            } else {
+                alert('Please enter a valid UPI ID');
+            }
+        });
+
+        // Form submission
+        document.getElementById('payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            if (validatePaymentMethod(selectedMethod, selectedUPIApp)) {
+                processPayment(selectedMethod, selectedUPIApp);
+            }
+        });
+    }
+
+    // Handle payment method changes
+    function handlePaymentMethodChange(method) {
+        switch(method) {
+            case 'upi':
+                document.getElementById('upi-apps').style.display = 'block';
+                break;
+            case 'card':
+                document.getElementById('card-form').style.display = 'block';
+                break;
+            case 'cod':
+                document.getElementById('cod-message').style.display = 'block';
+                break;
+        }
+    }
+
+    // Hide all payment forms
+    function hideAllPaymentForms() {
+        document.getElementById('upi-apps').style.display = 'none';
+        document.getElementById('upi-form').style.display = 'none';
+        document.getElementById('card-form').style.display = 'none';
+        document.getElementById('cod-message').style.display = 'none';
+        
+        // Reset UPI app selection
+        document.querySelectorAll('.upi-app').forEach(app => app.classList.remove('selected'));
+    }
+
+    // Update pay button text
+    function updatePayButton(method, upiApp) {
+        const payButton = document.getElementById('pay-button');
+        const total = document.getElementById('cart-value').textContent;
+        
+        switch(method) {
+            case 'upi':
+                if (upiApp) {
+                    const appNames = {
+                        'googlepay': 'Google Pay',
+                        'phonepe': 'PhonePe',
+                        'amazonpay': 'Amazon Pay'
+                    };
+                    payButton.textContent = `Pay ${total} via ${appNames[upiApp]}`;
+                } else {
+                    payButton.textContent = `Pay ${total} via UPI`;
+                }
+                break;
+            case 'wallet':
+                payButton.textContent = `Pay ${total} via Wallet`;
+                break;
+            case 'card':
+                payButton.textContent = `Pay ${total} via Card`;
+                break;
+            case 'netbanking':
+                payButton.textContent = `Pay ${total} via Net Banking`;
+                break;
+            case 'cod':
+                payButton.textContent = `Place Order - Cash on Delivery`;
+                break;
+            default:
+                payButton.textContent = 'Select Payment Method';
+        }
+    }
+
+    // Get UPI placeholder based on app
+    function getUPIPlaceholder(app) {
+        const placeholders = {
+            'googlepay': 'Enter your UPI ID (e.g., name@okaxis)',
+            'phonepe': 'Enter your UPI ID (e.g., name@ybl)',
+            'amazonpay': 'Enter your UPI ID (e.g., name@apl)'
+        };
+        return placeholders[app] || 'Enter your UPI ID';
+    }
+
+    // Validate UPI ID
+    function validateUPIId(upiId) {
+        const upiPattern = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
+        return upiPattern.test(upiId);
+    }
+
+    // Card validation setup
+    function setupCardValidation() {
+        // Card number formatting
+        document.getElementById('card-number').addEventListener('input', function() {
+            let value = this.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            const formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            if (value.length <= 16) {
+                this.value = formattedValue;
+            }
+        });
+
+        // Expiry date formatting
+        document.getElementById('expiry-date').addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            this.value = value;
+        });
+
+        // CVV validation
+        document.getElementById('cvv').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    }
+
+    // Validate payment method
+    function validatePaymentMethod(method, upiApp) {
+        switch(method) {
+            case 'upi':
+                if (!upiApp) {
+                    alert('Please select a UPI app');
+                    return false;
+                }
+                const upiId = document.getElementById('upi-id').value.trim();
+                if (!upiId) {
+                    alert('Please enter your UPI ID');
+                    return false;
+                }
+                if (!validateUPIId(upiId)) {
+                    alert('Please enter a valid UPI ID');
+                    return false;
+                }
+                break;
+            case 'card':
+                return validateCardForm();
+        }
+        return true;
+    }
+
+    // Validate card form
+    function validateCardForm() {
+        const cardholderName = document.getElementById('cardholder-name').value.trim();
+        const cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+        const expiryDate = document.getElementById('expiry-date').value;
+        const cvv = document.getElementById('cvv').value;
+
+        if (!cardholderName) {
+            alert('Please enter cardholder name');
+            return false;
+        }
+        if (cardNumber.length !== 16) {
+            alert('Please enter a valid 16-digit card number');
+            return false;
+        }
+        if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+            alert('Please enter expiry date in MM/YY format');
+            return false;
+        }
+        if (cvv.length !== 3) {
+            alert('Please enter a valid 3-digit CVV');
+            return false;
+        }
+        return true;
+    }
+
+    // Process payment
+    function processPayment(method, upiApp) {
+        const total = document.getElementById('cart-value').textContent;
+        const orderData = JSON.parse(localStorage.getItem('foodsoon_order_data') || '{}');
+        let message = '';
+        let orderNumber = 'ORD' + Date.now();
+
+        switch(method) {
+            case 'upi':
+                const appNames = {
+                    'googlepay': 'Google Pay',
+                    'phonepe': 'PhonePe',
+                    'amazonpay': 'Amazon Pay'
+                };
+                message = `Payment of ${total} via ${appNames[upiApp]} successful!`;
+                break;
+            case 'wallet':
+                message = `Payment of ${total} via Wallet successful!`;
+                break;
+            case 'card':
+                message = `Payment of ${total} via Card successful!`;
+                break;
+            case 'netbanking':
+                message = `Payment of ${total} via Net Banking successful!`;
+                break;
+            case 'cod':
+                message = `Order placed successfully! Please keep ${total} ready for cash on delivery.`;
+                break;
+        }
+
+        // Show success modal
+        showOrderSuccessModal(orderNumber, total, orderData);
+        
+        // Clear cart and order data
+        localStorage.removeItem('foodsoon_cart');
+        localStorage.removeItem('foodsoon_delivery_address');
+        localStorage.removeItem('foodsoon_order_data');
+    }
+    
+    // Show order success modal
+    function showOrderSuccessModal(orderNumber, total, orderData) {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        `;
+        
+        modal.innerHTML = `
+            <div style="
+                background: white;
+                padding: 40px;
+                border-radius: 20px;
+                max-width: 500px;
+                width: 90%;
+                text-align: center;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            ">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+                <h2 style="color: #4caf50; margin-bottom: 15px; font-size: 1.8rem;">Order Placed Successfully!</h2>
+                <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                    <div style="font-weight: 600; color: #333; margin-bottom: 5px;">Order Number: ${orderNumber}</div>
+                    <div style="color: #666;">Total Amount: ${total}</div>
+                </div>
+                <div style="margin-bottom: 25px; text-align: left; padding: 15px; background: #e3f2fd; border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px; color: #1565c0;">📍 Delivery Address:</h4>
+                    <div style="color: #333; line-height: 1.5;">
+                        ${orderData.address ? `
+                            ${orderData.address.doorNo}${orderData.address.buildingName ? ', ' + orderData.address.buildingName : ''}<br>
+                            ${orderData.address.streetName}<br>
+                            ${orderData.address.areaName}, ${orderData.address.city}<br>
+                            Pincode: ${orderData.address.pincode}
+                        ` : 'Address not found'}
+                    </div>
+                </div>
+                <p style="color: #666; margin-bottom: 25px; line-height: 1.5;">
+                    Your order has been confirmed and will be delivered soon. You will receive updates via SMS/Email.
+                </p>
+                <button onclick="window.location.href='index.html'" style="
+                    background: linear-gradient(135deg, #4caf50, #45a049);
+                    color: white;
+                    border: none;
+                    padding: 15px 30px;
+                    border-radius: 25px;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                ">Continue Shopping</button>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Auto-close after 10 seconds
+        setTimeout(() => {
+            if (modal.parentNode) {
+                modal.remove();
+                window.location.href = 'index.html';
+            }
+        }, 10000);
+    }
+
+    // Update cart badges
+    function updateCartBadges() {
+        const cart = JSON.parse(localStorage.getItem('foodsoon_cart') || '[]');
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        
+        const cartBadge = document.getElementById('cart-badge');
+        const basketBadge = document.getElementById('basket-badge');
+        
+        if (cartBadge) cartBadge.textContent = count > 0 ? count : '';
+        if (basketBadge) basketBadge.textContent = total > 0 ? '₹' + total : '';
+    }
+    </script>
+</body>
+</html> 

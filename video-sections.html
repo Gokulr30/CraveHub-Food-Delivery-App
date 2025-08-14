@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Video Showcase - CraveHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Common Section Styles */
+        .video-section {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Background Video */
+        .background-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+            will-change: transform;
+            preload: metadata;
+        }
+
+        /* Dark Overlay */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        /* Content Container */
+        .section-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .section-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            line-height: 1.2;
+        }
+
+        .section-content p {
+            font-size: 1.3rem;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Action Button */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 87, 34, 0.4);
+            background: linear-gradient(45deg, #e64a19, #f57c00);
+        }
+
+        /* Section-specific content colors and themes */
+        .hero-section {
+            background: linear-gradient(45deg, rgba(255, 87, 34, 0.8), rgba(255, 152, 0, 0.7));
+        }
+
+        .burger-section .section-content h1 {
+            color: #FFD54F;
+        }
+
+        .pizza-section .section-content h1 {
+            color: #FF8A65;
+        }
+
+        .chicken-section .section-content h1 {
+            color: #FFAB91;
+        }
+
+        .cake-section .section-content h1 {
+            color: #F8BBD9;
+        }
+
+        .food-section .section-content h1 {
+            color: #A5D6A7;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff5722;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff5722;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: white;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .scroll-arrow {
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Safari iOS specific fixes */
+        @supports (-webkit-appearance: none) {
+            .background-video {
+                transform: translate3d(-50%, -50%, 0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .section-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-content p {
+                font-size: 1.1rem;
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .background-video {
+                min-width: 100vw;
+                min-height: 100vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-content p {
+                font-size: 1rem;
+            }
+
+            .section-content {
+                padding: 0 15px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hide scrollbar for a cleaner look */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        body::-webkit-scrollbar-track {
+            background: #333;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background: #ff5722;
+            border-radius: 4px;
+        }
+
+        body::-webkit-scrollbar-thumb:hover {
+            background: #e64a19;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                🍽️ CraveHub
+            </a>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#burgers">Burgers</a>
+                <a href="#pizza">Pizza</a>
+                <a href="#chicken">Chicken</a>
+                <a href="#cakes">Cakes</a>
+                <a href="#food">Menu</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="video-section hero-section">
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="food.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="section-content">
+            <h1 style="background: linear-gradient(45deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Get Your Favorite Food</h1>
+            <p>Experience the finest culinary delights delivered straight to your doorstep. Fresh, fast, and absolutely delicious!</p>
+            <a href="#burgers" class="cta-button">Explore Menu</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Burger Section -->
+    <section id="burgers" class="video-section burger-section">
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="burger.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="section-content">
+            <h1>Juicy Burgers</h1>
+            <p>Sink your teeth into our signature burgers made with the finest ingredients and grilled to perfection. Every bite is a flavor explosion!</p>
+            <a href="burgerking-menu.html" class="cta-button">Order Burgers</a>
+        </div>
+    </section>
+
+    <!-- Pizza Section -->
+    <section id="pizza" class="video-section pizza-section">
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="pizza.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="section-content">
+            <h1>Authentic Pizza</h1>
+            <p>Handcrafted pizzas with authentic Italian flavors. From classic margherita to exotic toppings, we have something for every pizza lover.</p>
+            <a href="pizzahut-menu.html" class="cta-button">Order Pizza</a>
+        </div>
+    </section>
+
+    <!-- Chicken Section -->
+    <section id="chicken" class="video-section chicken-section">
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="chicken.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="section-content">
+            <h1>Crispy Chicken</h1>
+            <p>Golden crispy chicken that's tender on the inside and perfectly seasoned. Our secret blend of spices makes it irresistibly delicious.</p>
+            <a href="kfc-menu.html" class="cta-button">Order Chicken</a>
+        </div>
+    </section>
+
+    <!-- Cake Section -->
+    <section id="cakes" class="video-section cake-section">
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="cake.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="section-content">
+            <h1>Decadent Cakes</h1>
+            <p>Indulge in our heavenly cakes and desserts. From rich chocolate to fresh fruit toppings, every slice is a sweet celebration.</p>
+            <a href="menu.html" class="cta-button">Order Desserts</a>
+        </div>
+    </section>
+
+    <!-- Food Variety Section -->
+    <section id="food" class="video-section food-section">
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="food.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="section-content">
+            <h1>Endless Variety</h1>
+            <p>Discover a world of flavors with our extensive menu. From appetizers to main courses, we bring you the best of global cuisine.</p>
+            <a href="cart.html" class="cta-button">View Cart</a>
+        </div>
+    </section>
+
+    <script>
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.nav-bar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.8)';
+                navbar.style.backdropFilter = 'blur(15px)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.2)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -10% 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all section content for animations
+        document.querySelectorAll('.section-content').forEach(content => {
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(30px)';
+            content.style.transition = 'all 0.8s ease-out';
+            observer.observe(content);
+        });
+
+        // Video optimization for mobile
+        if (window.innerWidth <= 768) {
+            document.querySelectorAll('.background-video').forEach(video => {
+                video.addEventListener('loadstart', function() {
+                    this.style.objectPosition = 'center center';
+                });
+            });
+        }
+
+        // Ensure videos start playing after page load
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.background-video').forEach(video => {
+                video.play().catch(e => console.log('Video autoplay prevented:', e));
+            });
+        });
+    </script>
+</body>
+</html>

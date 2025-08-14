@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveHub</title>
+    <link rel="icon" type="image/png" href="logo (2).png">
+    <link rel="shortcut icon" type="image/png" href="logo (2).png">
+    <link rel="apple-touch-icon" href="logo (2).png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- 1. Top Navbar -->
+    <header class="navbar">
+        <div class="container nav-flex">
+            <!-- Left side: Likes counter -->
+            <div class="nav-likes">
+                <div class="likes-icon">❤️</div>
+                <div class="likes-info">
+                    <span class="likes-count" id="total-likes-display">0</span>
+                    <span class="likes-text">people love CraveHub!</span>
+                </div>
+                <div class="likes-animation" id="likes-animation"></div>
+            </div>
+            
+            <!-- Center: Logo and main navigation -->
+            <div class="nav-center">
+            <a href="#" class="logo">
+                    <img src="logo (2).png" alt="CraveHub" class="logo-image">
+                <span>CraveHub</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                    <a href="about.html">About</a>
+                <a href="cart.html">Cart</a>
+            </nav>
+            </div>
+            
+            <!-- Right side: User menu (login removed) -->
+            <div class="nav-auth">
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <span class="user-greeting" id="user-greeting">Hello, User!</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+            <div class="basket-container" id="basket-container">
+                <span class="basket-icon" id="basket-icon">🛒</span>
+                <span class="basket-badge" id="basket-badge"></span>
+                <div class="cart-dropdown" id="cart-dropdown" style="display:none;"></div>
+            </div>
+            <div class="search-location">
+                <!-- Enhanced Location Dropdown -->
+                <div class="location-dropdown" id="location-dropdown">
+                    <div class="location-selected" id="location-selected">
+                        <span class="location-icon">📍</span>
+                        <span class="location-text" id="location-text">Chennai</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="location-menu" id="location-menu">
+                        <div class="location-search-wrapper">
+                            <input type="text" class="location-search" id="location-search" placeholder="Search cities..." autocomplete="off">
+                        </div>
+                        <div class="location-list" id="location-list">
+                            <!-- Cities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Enhanced Search Box -->
+                <div class="restaurant-search-wrapper">
+                    <input type="search" class="restaurant-search" id="restaurant-search" placeholder="Search restaurants, food..." autocomplete="off">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Modern Hero Section -->
+        <section id="home" class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="food-bg.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <img src="logo (2).png" alt="CraveHub" class="hero-logo-image">
+                </div>
+                <div class="hero-text-wrapper">
+                    <h1 class="hero-title">
+                        <span class="title-line-1">Get your favorite food</span>
+                        <span class="title-line-2">delivered 🍔🚀</span>
+                    </h1>
+                    <p class="hero-subtitle">Fresh, delicious meals delivered straight to your doorstep in minutes</p>
+                </div>
+                <div class="hero-cta-wrapper">
+                    <a href="#menu" class="modern-btn primary-btn">
+                        <span class="btn-text">Order Now</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Categories & Filters -->
+        <section id="menu" class="categories">
+            <div class="container">
+                <h2 class="section-title">Find Your Craving</h2>
+                <div class="category-filters">
+                    <input type="radio" name="filter" id="filter-all" checked>
+                    <label class="category-card" for="filter-all"><span>🌐</span><p>All</p></label>
+                    <input type="radio" name="filter" id="filter-pizza">
+                    <label class="category-card" for="filter-pizza"><span>🍕</span><p>Pizza</p></label>
+                    <input type="radio" name="filter" id="filter-burger">
+                    <label class="category-card" for="filter-burger"><span>🍔</span><p>Burger</p></label>
+                    <input type="radio" name="filter" id="filter-chicken">
+                    <label class="category-card" for="filter-chicken"><span>🐔</span><p>Chicken</p></label>
+                     <input type="radio" name="filter" id="filter-cake">
+                    <label class="category-card" for="filter-cake"><span>🍰</span><p>Cake</p></label>
+                </div>
+
+                <div class="restaurant-grid">
+                    <!-- Pizza Shops -->
+                    <div class="restaurant-card" data-category="pizza"><img src="https://i.pinimg.com/736x/24/77/1d/24771d8d836bf5a117d90cdbef6ca46b.jpg" alt="Domino's"><div class="card-content"><h3>Domino's</h3><p class="rating">★ 4.5 | Pizza</p><a class="add-to-cart" href="menu.html?r=dominos">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="pizza"><img src="https://i.pinimg.com/1200x/91/98/c7/9198c7a83f79c2d173b76bce4e1d65ec.jpg" alt="Pizza Hut"><div class="card-content"><h3>Pizza Hut</h3><p class="rating">★ 4.4 | Pizza</p><a class="add-to-cart" href="menu.html?r=pizzahut">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="pizza"><img src="https://i.pinimg.com/736x/88/94/5f/88945ffc300287b1fd42cdf418bae9e0.jpg" alt="La Pino'z"><div class="card-content"><h3>La Pino'z Pizza</h3><p class="rating">★ 4.7 | Pizza</p><a class="add-to-cart" href="menu.html?r=lapinoz">View menu</a></div></div>
+                    
+                    <!-- Burger Shops -->
+                    <div class="restaurant-card" data-category="burger"><img src="https://i.pinimg.com/736x/c1/ae/84/c1ae84b32ba1cb231f2842376b37d526.jpg" alt="KFC"><div class="card-content"><h3>KFC</h3><p class="rating">★ 4.3 | Burger</p><a class="add-to-cart" href="menu.html?r=kfc">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="burger"><img src="https://i.pinimg.com/1200x/eb/19/c8/eb19c8f21313ca59f88c95952ce04594.jpg" alt="Burger King"><div class="card-content"><h3>Burger King</h3><p class="rating">★ 4.4 | Burger</p><a class="add-to-cart" href="menu.html?r=burgerking">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="burger"><img src="https://i.pinimg.com/1200x/06/78/65/067865ccc84af6682e1223bccac6bb58.jpg" alt="McDonald's"><div class="card-content"><h3>McDonald's</h3><p class="rating">★ 4.2 | Burger</p><a class="add-to-cart" href="menu.html?r=mcdonalds">View menu</a></div></div>
+
+                    <!-- Chicken Shops -->
+                    <div class="restaurant-card" data-category="chicken"><img src="https://i.pinimg.com/1200x/1f/71/6e/1f716ecb2b9a1227ffbc26f993d2d324.jpg" alt="Tasty Chicken"><div class="card-content"><h3>Tasty Chicken</h3><p class="rating">★ 4.5 | Chicken</p><a class="add-to-cart" href="menu.html?r=tastychicken">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="chicken"><img src="https://i.pinimg.com/736x/8e/d7/80/8ed7807a58d72c9f3172bd3213994cd4.jpg" alt="Spicy Chicken"><div class="card-content"><h3>Spicy Chicken</h3><p class="rating">★ 4.6 | Chicken</p><a class="add-to-cart" href="menu.html?r=spicychicken">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="chicken"><img src="https://i.pinimg.com/1200x/15/0a/53/150a539105e543ebda75e602c2d3dfb9.jpg" alt="Red hot chicken"><div class="card-content"><h3>Red hot chicken</h3><p class="rating">★ 4.7 | Chicken</p><a class="add-to-cart" href="menu.html?r=redhotchicken">View menu</a></div></div>
+
+                    <!-- Cake Shops -->
+                    <div class="restaurant-card" data-category="cake"><img src="https://i.pinimg.com/1200x/62/83/b3/6283b3dd1cf2651056a9b2235ad638e7.jpg" alt="Cake Vally"><div class="card-content"><h3>Cake Vally</h3><p class="rating">★ 4.8 | Dessert</p><a class="add-to-cart" href="menu.html?r=cakevally">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="cake"><img src="https://i.pinimg.com/736x/5f/70/9e/5f709e6124f592b483944b4b0127c809.jpg" alt="German Bakery"><div class="card-content"><h3>German Bakery</h3><p class="rating">★ 4.9 | Dessert</p><a class="add-to-cart" href="menu.html?r=germanbakery">View menu</a></div></div>
+                    <div class="restaurant-card" data-category="cake"><img src="https://i.pinimg.com/1200x/5b/2a/f1/5b2af1cb20890cd90d89f3704ddfe764.jpg" alt="Italian Bakery"><div class="card-content"><h3>Italian Bakery</h3><p class="rating">★ 4.7 | Dessert</p><a class="add-to-cart" href="menu.html?r=italianbakery">View menu</a></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Showcase Sections -->
+        <!-- Burger Showcase -->
+        <section id="burgers" class="video-section burger-section">
+            <video class="background-video" autoplay muted loop playsinline>
+                <source src="burger.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+            <div class="section-content">
+                <h1>Juicy Burgers</h1>
+                <p>Sink your teeth into our signature burgers made with the finest ingredients and grilled to perfection. Every bite is a flavor explosion!</p>
+                <a href="burgerking-menu.html" class="cta-button">Order Burgers</a>
+            </div>
+        </section>
+
+        <!-- Pizza Showcase -->
+        <section id="pizza" class="video-section pizza-section">
+            <video class="background-video" autoplay muted loop playsinline>
+                <source src="pizza.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+            <div class="section-content">
+                <h1>Authentic Pizza</h1>
+                <p>Handcrafted pizzas with authentic Italian flavors. From classic margherita to exotic toppings, we have something for every pizza lover.</p>
+                <a href="pizzahut-menu.html" class="cta-button">Order Pizza</a>
+            </div>
+        </section>
+
+        <!-- Chicken Showcase -->
+        <section id="chicken" class="video-section chicken-section">
+            <video class="background-video" autoplay muted loop playsinline>
+                <source src="chicken.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+            <div class="section-content">
+                <h1>Crispy Chicken</h1>
+                <p>Golden crispy chicken that's tender on the inside and perfectly seasoned. Our secret blend of spices makes it irresistibly delicious.</p>
+                <a href="kfc-menu.html" class="cta-button">Order Chicken</a>
+            </div>
+        </section>
+
+        <!-- Cake Showcase -->
+        <section id="cakes" class="video-section cake-section">
+            <video class="background-video" autoplay muted loop playsinline>
+                <source src="cake.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+            <div class="section-content">
+                <h1>Decadent Cakes</h1>
+                <p>Indulge in our heavenly cakes and desserts. From rich chocolate to fresh fruit toppings, every slice is a sweet celebration.</p>
+                <a href="menu.html" class="cta-button">Order Desserts</a>
+            </div>
+        </section>
+
+        <!-- Interactive Cart Section -->
+        <section id="cart" class="cart-section">
+            <div class="container">
+                <h2 class="section-title">Your Cart <span class="cart-item-count" id="cart-item-count"></span></h2>
+                <div class="cart-content" id="cart-content">
+                    <div class="empty-cart" id="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Start adding some delicious items to your cart!</p>
+                        <a href="#menu" class="modern-btn primary-btn">Browse Menu</a>
+                    </div>
+                    <div class="cart-items" id="cart-items" style="display: none;"></div>
+                    <div class="cart-summary" id="cart-summary" style="display: none;">
+                        <div class="cart-total">
+                            <span class="total-label">Total: </span>
+                            <span class="total-amount" id="total-amount">₹0</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="modern-btn secondary-btn" id="clear-cart-btn">Clear Cart</button>
+                            <a href="cart.html" class="modern-btn primary-btn">Proceed to Checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer Section -->
+    <footer class="footer">
+         <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-circle">C</div>
+                    <span>CraveHub</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#" id="contact-link">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" title="Facebook" class="social-icon" style="display:inline-block;width:32px;height:32px;transition:transform 0.3s ease;"><img src="https://i.pinimg.com/736x/7b/ed/39/7bed398644d61cae7c4dd853b558a1c9.jpg" alt="FB" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></a>
+                    <a href="https://www.instagram.com/gokulr_30?igsh=NTU5ODgyMDNhanJr" target="_blank" title="Instagram" class="social-icon" style="display:inline-block;width:32px;height:32px;transition:transform 0.3s ease;"><img src="https://i.pinimg.com/736x/19/42/d5/1942d5deb0f788e6228054cd92767ff6.jpg" alt="IG" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></a>
+                    <a href="#" title="Twitter" class="social-icon" style="display:inline-block;width:32px;height:32px;transition:transform 0.3s ease;"><img src="https://i.pinimg.com/1200x/b2/68/83/b268838fe5a0c0ca504c2fc103843ae3.jpg" alt="TW" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></a>
+                    <a href="#" title="YouTube" class="social-icon" style="display:inline-block;width:32px;height:32px;transition:transform 0.3s ease;"><img src="https://i.pinimg.com/1200x/69/81/a6/6981a648663b09443fdecbd92ad8c4d4.jpg" alt="YT" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></a>
+                </div>
+                
+            </div>
+            <p class="copyright">&copy; 2024 CraveHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:1000;align-items:center;justify-content:center;">
+      <div style="background:#fff;padding:32px 24px 24px 24px;border-radius:12px;max-width:320px;width:90%;margin:auto;box-shadow:0 4px 24px rgba(0,0,0,0.15);position:relative;">
+        <button id="close-contact-modal" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:1.5rem;cursor:pointer;">&times;</button>
+        <h3 style="margin-top:0;margin-bottom:18px;font-size:1.2rem;">Contact Us</h3>
+        <div style="font-size:1.1rem;margin-bottom:8px;">📞 +91 14488 900</div>
+        <div style="font-size:1.1rem;">✉️ <a href="mailto:foodsooncare@gmail.com">foodsooncare@gmail.com</a></div>
+      </div>
+    </div>
+    <script>
+    document.getElementById('contact-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('contact-modal').style.display = 'flex';
+    });
+    document.getElementById('close-contact-modal').addEventListener('click', function() {
+      document.getElementById('contact-modal').style.display = 'none';
+    });
+    window.addEventListener('click', function(e) {
+      var modal = document.getElementById('contact-modal');
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+    </script>
+
+    <script src="script.js"></script>
+    <script>
+    // Home page cart functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const cartSystem = window.cartSystem;
+        
+        function renderHomeCart() {
+            const cart = cartSystem.getCart();
+            const emptyCart = document.getElementById('empty-cart');
+            const cartItems = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            const cartItemCount = document.getElementById('cart-item-count');
+            const totalAmount = document.getElementById('total-amount');
+            
+            // Update cart count in title
+            const itemCount = cartSystem.getCartCount();
+            if (itemCount > 0) {
+                cartItemCount.textContent = `(${itemCount} item${itemCount > 1 ? 's' : ''})`;
+                cartItemCount.style.display = 'inline';
+            } else {
+                cartItemCount.style.display = 'none';
+            }
+            
+            if (cart.length === 0) {
+                // Show empty cart
+                emptyCart.style.display = 'block';
+                cartItems.style.display = 'none';
+                cartSummary.style.display = 'none';
+            } else {
+                // Show cart items
+                emptyCart.style.display = 'none';
+                cartItems.style.display = 'block';
+                cartSummary.style.display = 'block';
+                
+                // Render cart items
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item" data-id="${item.id}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-details">₹${item.price} per item</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <div class="item-quantity">
+                                <button class="qty-btn" data-action="decrease" data-id="${item.id}">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" data-action="increase" data-id="${item.id}">+</button>
+                            </div>
+                            <div class="cart-item-price">₹${item.price * item.qty}</div>
+                            <button class="remove-item-btn" data-id="${item.id}">&times;</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Update total
+                totalAmount.textContent = '₹' + cartSystem.getCartTotal();
+                
+                // Add event listeners
+                setupCartControls();
+            }
+        }
+        
+        function setupCartControls() {
+            // Quantity controls
+            document.querySelectorAll('#cart-items .qty-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const action = this.getAttribute('data-action');
+                    const currentQty = parseInt(this.parentElement.querySelector('.qty-value').textContent);
+                    
+                    let newQty = currentQty;
+                    if (action === 'increase') {
+                        newQty++;
+                    } else if (action === 'decrease') {
+                        newQty = Math.max(0, currentQty - 1);
+                    }
+                    
+                    cartSystem.updateQuantity(id, newQty);
+                    renderHomeCart();
+                });
+            });
+            
+            // Remove buttons
+            document.querySelectorAll('#cart-items .remove-item-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    cartSystem.removeFromCart(id);
+                    renderHomeCart();
+                });
+            });
+        }
+        
+        // Clear cart button
+        document.getElementById('clear-cart-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cartSystem.clearCart();
+                renderHomeCart();
+            }
+        });
+        
+        // Initial render
+        renderHomeCart();
+        
+        // Listen for cart changes from other pages
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'foodsoon_cart') {
+                renderHomeCart();
+            }
+        });
+        
+        // Re-render when cart is updated by the cart system
+        const originalAddToCart = cartSystem.addToCart.bind(cartSystem);
+        const originalUpdateQuantity = cartSystem.updateQuantity.bind(cartSystem);
+        const originalRemoveFromCart = cartSystem.removeFromCart.bind(cartSystem);
+        
+        cartSystem.addToCart = function(...args) {
+            const result = originalAddToCart(...args);
+            renderHomeCart();
+            return result;
+        };
+        
+        cartSystem.updateQuantity = function(...args) {
+            const result = originalUpdateQuantity(...args);
+            renderHomeCart();
+            return result;
+        };
+        
+        cartSystem.removeFromCart = function(...args) {
+            const result = originalRemoveFromCart(...args);
+            renderHomeCart();
+            return result;
+        };
+    });
+</script>
+
+    <!-- Location & Search Functionality -->
+    <script>
+    // Data Structure for Tamil Nadu cities and restaurants
+    const TAMIL_NADU_CITIES = [
+        { name: 'Chennai', code: 'chennai' },
+        { name: 'Coimbatore', code: 'coimbatore' },
+        { name: 'Madurai', code: 'madurai' },
+        { name: 'Tiruchirappalli (Trichy)', code: 'trichy' },
+        { name: 'Salem', code: 'salem' },
+        { name: 'Tirunelveli', code: 'tirunelveli' },
+        { name: 'Erode', code: 'erode' },
+        { name: 'Vellore', code: 'vellore' },
+        { name: 'Thoothukudi (Tuticorin)', code: 'tuticorin' },
+        { name: 'Dindigul', code: 'dindigul' },
+        { name: 'Thanjavur', code: 'thanjavur' },
+        { name: 'Ranipet', code: 'ranipet' },
+        { name: 'Sivakasi', code: 'sivakasi' },
+        { name: 'Karur', code: 'karur' },
+        { name: 'Udhagamandalam (Ooty)', code: 'ooty' },
+        { name: 'Hosur', code: 'hosur' },
+        { name: 'Nagercoil', code: 'nagercoil' },
+        { name: 'Kanchipuram', code: 'kanchipuram' },
+        { name: 'Kumarakonam', code: 'kumarakonam' },
+        { name: 'Pudukkottai', code: 'pudukkottai' },
+        { name: 'Chengalpattu', code: 'chengalpattu' },
+        { name: 'Pollachi', code: 'pollachi' },
+        { name: 'Rajapalayam', code: 'rajapalayam' },
+        { name: 'Thiruvallur', code: 'thiruvallur' },
+        { name: 'Vaniyambadi', code: 'vaniyambadi' },
+        { name: 'Theni', code: 'theni' },
+        { name: 'Arakkonam', code: 'arakkonam' },
+        { name: 'Virudhunagar', code: 'virudhunagar' },
+        { name: 'Namakkal', code: 'namakkal' },
+        { name: 'Tiruvannamalai', code: 'tiruvannamalai' }
+    ];
+
+    // Restaurant data with city mapping
+    const RESTAURANTS_DATA = [
+        // Pizza Restaurants
+        {
+            id: 'dominos',
+            name: "Domino's",
+            category: 'pizza',
+            rating: 4.5,
+            image: 'https://i.pinimg.com/736x/24/77/1d/24771d8d836bf5a117d90cdbef6ca46b.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem', 'vellore', 'erode'],
+            tags: ['pizza', 'italian', 'fast food', 'cheese'],
+            link: 'menu.html?r=dominos'
+        },
+        {
+            id: 'pizzahut',
+            name: 'Pizza Hut',
+            category: 'pizza',
+            rating: 4.4,
+            image: 'https://i.pinimg.com/1200x/91/98/c7/9198c7a83f79c2d173b76bce4e1d65ec.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem', 'vellore'],
+            tags: ['pizza', 'italian', 'pan pizza', 'stuffed crust'],
+            link: 'menu.html?r=pizzahut'
+        },
+        {
+            id: 'lapinoz',
+            name: "La Pino'z Pizza",
+            category: 'pizza',
+            rating: 4.7,
+            image: 'https://i.pinimg.com/736x/88/94/5f/88945ffc300287b1fd42cdf418bae9e0.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'salem'],
+            tags: ['pizza', 'gourmet pizza', 'wood fired'],
+            link: 'menu.html?r=lapinoz'
+        },
+
+        // Burger Restaurants
+        {
+            id: 'kfc',
+            name: 'KFC',
+            category: 'burger',
+            rating: 4.3,
+            image: 'https://i.pinimg.com/736x/c1/ae/84/c1ae84b32ba1cb231f2842376b37d526.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem', 'vellore', 'erode', 'tirunelveli'],
+            tags: ['chicken', 'burger', 'fried chicken', 'american'],
+            link: 'menu.html?r=kfc'
+        },
+        {
+            id: 'burgerking',
+            name: 'Burger King',
+            category: 'burger',
+            rating: 4.4,
+            image: 'https://i.pinimg.com/1200x/eb/19/c8/eb19c8f21313ca59f88c95952ce04594.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem'],
+            tags: ['burger', 'whopper', 'flame grilled', 'american'],
+            link: 'menu.html?r=burgerking'
+        },
+        {
+            id: 'mcdonalds',
+            name: "McDonald's",
+            category: 'burger',
+            rating: 4.2,
+            image: 'https://i.pinimg.com/1200x/06/78/65/067865ccc84af6682e1223bccac6bb58.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem', 'vellore'],
+            tags: ['burger', 'big mac', 'fries', 'american', 'mcdonalds'],
+            link: 'menu.html?r=mcdonalds'
+        },
+
+        // Chicken Restaurants
+        {
+            id: 'tastychicken',
+            name: 'Tasty Chicken',
+            category: 'chicken',
+            rating: 4.5,
+            image: 'https://i.pinimg.com/1200x/1f/71/6e/1f716ecb2b9a1227ffbc26f993d2d324.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem', 'erode', 'vellore'],
+            tags: ['chicken', 'fried chicken', 'spicy', 'local'],
+            link: 'menu.html?r=tastychicken'
+        },
+        {
+            id: 'spicychicken',
+            name: 'Spicy Chicken',
+            category: 'chicken',
+            rating: 4.6,
+            image: 'https://i.pinimg.com/736x/8e/d7/80/8ed7807a58d72c9f3172bd3213994cd4.jpg',
+            cities: ['chennai', 'madurai', 'trichy', 'salem', 'dindigul', 'sivakasi'],
+            tags: ['chicken', 'spicy', 'biryani', 'south indian'],
+            link: 'menu.html?r=spicychicken'
+        },
+        {
+            id: 'redhotchicken',
+            name: 'Red Hot Chicken',
+            category: 'chicken',
+            rating: 4.7,
+            image: 'https://i.pinimg.com/1200x/15/0a/53/150a539105e543ebda75e602c2d3dfb9.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'salem', 'erode'],
+            tags: ['chicken', 'hot wings', 'grilled', 'tandoori'],
+            link: 'menu.html?r=redhotchicken'
+        },
+
+        // Cake Shops
+        {
+            id: 'cakevally',
+            name: 'Cake Vally',
+            category: 'cake',
+            rating: 4.8,
+            image: 'https://i.pinimg.com/1200x/62/83/b3/6283b3dd1cf2651056a9b2235ad638e7.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy', 'salem', 'vellore'],
+            tags: ['cake', 'dessert', 'birthday cake', 'custom cake'],
+            link: 'menu.html?r=cakevally'
+        },
+        {
+            id: 'germanbakery',
+            name: 'German Bakery',
+            category: 'cake',
+            rating: 4.9,
+            image: 'https://i.pinimg.com/736x/5f/70/9e/5f709e6124f592b483944b4b0127c809.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'salem'],
+            tags: ['cake', 'bakery', 'pastry', 'european', 'bread'],
+            link: 'menu.html?r=germanbakery'
+        },
+        {
+            id: 'italianbakery',
+            name: 'Italian Bakery',
+            category: 'cake',
+            rating: 4.7,
+            image: 'https://i.pinimg.com/1200x/5b/2a/f1/5b2af1cb20890cd90d89f3704ddfe764.jpg',
+            cities: ['chennai', 'coimbatore', 'madurai', 'trichy'],
+            tags: ['cake', 'bakery', 'italian', 'gelato', 'tiramisu'],
+            link: 'menu.html?r=italianbakery'
+        }
+    ];
+
+    // State management
+    let currentSelectedCity = 'chennai';
+    let currentSearchTerm = '';
+    let filteredRestaurants = [...RESTAURANTS_DATA];
+
+    // Location & Search System
+    class LocationSearchSystem {
+        constructor() {
+            this.locationDropdown = document.getElementById('location-dropdown');
+            this.locationSelected = document.getElementById('location-selected');
+            this.locationText = document.getElementById('location-text');
+            this.locationMenu = document.getElementById('location-menu');
+            this.locationSearch = document.getElementById('location-search');
+            this.locationList = document.getElementById('location-list');
+            this.restaurantSearch = document.getElementById('restaurant-search');
+            
+            this.init();
+        }
+
+        init() {
+            this.populateCities();
+            this.setupEventListeners();
+            this.filterRestaurants();
+        }
+
+        populateCities() {
+            this.locationList.innerHTML = TAMIL_NADU_CITIES.map(city => `
+                <div class="location-item ${city.code === currentSelectedCity ? 'selected' : ''}" 
+                     data-city="${city.code}">
+                    <span class="location-icon">📍</span>
+                    <span>${city.name}</span>
+                </div>
+            `).join('');
+        }
+
+        setupEventListeners() {
+            // Location dropdown toggle
+            this.locationSelected.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.toggleLocationMenu();
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!this.locationDropdown.contains(e.target)) {
+                    this.closeLocationMenu();
+                }
+            });
+
+            // Location search
+            this.locationSearch.addEventListener('input', (e) => {
+                this.searchCities(e.target.value);
+            });
+
+            // Location selection
+            this.locationList.addEventListener('click', (e) => {
+                const locationItem = e.target.closest('.location-item');
+                if (locationItem) {
+                    this.selectCity(locationItem.dataset.city);
+                }
+            });
+
+            // Restaurant search
+            this.restaurantSearch.addEventListener('input', (e) => {
+                currentSearchTerm = e.target.value.toLowerCase();
+                this.filterRestaurants();
+            });
+        }
+
+        toggleLocationMenu() {
+            this.locationDropdown.classList.toggle('active');
+            if (this.locationDropdown.classList.contains('active')) {
+                this.locationSearch.focus();
+            }
+        }
+
+        closeLocationMenu() {
+            this.locationDropdown.classList.remove('active');
+            this.locationSearch.value = '';
+            this.searchCities('');
+        }
+
+        searchCities(searchTerm) {
+            const filtered = TAMIL_NADU_CITIES.filter(city => 
+                city.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            this.locationList.innerHTML = filtered.map(city => `
+                <div class="location-item ${city.code === currentSelectedCity ? 'selected' : ''}" 
+                     data-city="${city.code}">
+                    <span class="location-icon">📍</span>
+                    <span>${city.name}</span>
+                </div>
+            `).join('');
+        }
+
+        selectCity(cityCode) {
+            currentSelectedCity = cityCode;
+            const selectedCity = TAMIL_NADU_CITIES.find(city => city.code === cityCode);
+            this.locationText.textContent = selectedCity.name;
+            
+            this.closeLocationMenu();
+            this.filterRestaurants();
+            
+            // Update all location items
+            document.querySelectorAll('.location-item').forEach(item => {
+                item.classList.toggle('selected', item.dataset.city === cityCode);
+            });
+        }
+
+        filterRestaurants() {
+            // Filter by city and search term
+            filteredRestaurants = RESTAURANTS_DATA.filter(restaurant => {
+                const cityMatch = restaurant.cities.includes(currentSelectedCity);
+                const searchMatch = currentSearchTerm === '' || 
+                    restaurant.name.toLowerCase().includes(currentSearchTerm) ||
+                    restaurant.category.toLowerCase().includes(currentSearchTerm) ||
+                    restaurant.tags.some(tag => tag.toLowerCase().includes(currentSearchTerm));
+                
+                return cityMatch && searchMatch;
+            });
+
+            this.updateRestaurantDisplay();
+        }
+
+        updateRestaurantDisplay() {
+            const restaurantGrid = document.querySelector('.restaurant-grid');
+            
+            if (filteredRestaurants.length === 0) {
+                restaurantGrid.innerHTML = `
+                    <div class="no-results">
+                        <h3>No restaurants found</h3>
+                        <p>Try changing your location or search term.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            restaurantGrid.innerHTML = filteredRestaurants.map(restaurant => `
+                <div class="restaurant-card" data-category="${restaurant.category}">
+                    <img src="${restaurant.image}" alt="${restaurant.name}">
+                    <div class="card-content">
+                        <h3>${restaurant.name}</h3>
+                        <p class="rating">★ ${restaurant.rating} | ${restaurant.category.charAt(0).toUpperCase() + restaurant.category.slice(1)}</p>
+                        <a class="add-to-cart" href="${restaurant.link}">View menu</a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update category filters to work with current selection
+            this.updateCategoryFilters();
+        }
+
+        updateCategoryFilters() {
+            const categoryFilters = document.querySelectorAll('input[name="filter"]');
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('change', () => {
+                    this.handleCategoryFilter(filter.id);
+                });
+            });
+        }
+
+        handleCategoryFilter(filterId) {
+            const category = filterId.replace('filter-', '');
+            const restaurantCards = document.querySelectorAll('.restaurant-card');
+            
+            restaurantCards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const cardCategory = card.getAttribute('data-category');
+                    card.style.display = cardCategory === category ? 'block' : 'none';
+                }
+            });
+        }
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Wait for other systems to initialize first
+        setTimeout(() => {
+            new LocationSearchSystem();
+        }, 100);
+    });
+
+    // Authentication State Management
+    function checkAuthenticationState() {
+        const user = localStorage.getItem('cravehub_user');
+        const loginLink = document.getElementById('login-link');
+        const userMenu = document.getElementById('user-menu');
+        const userGreeting = document.getElementById('user-greeting');
+        
+        if (user) {
+            try {
+                const userData = JSON.parse(user);
+                
+                // Check if this is a new login session (reset cart for new users)
+                const lastUser = localStorage.getItem('cravehub_last_user');
+                if (lastUser !== userData.email || !lastUser) {
+                    // Clear cart for new user login
+                    if (window.cartSystem) {
+                        window.cartSystem.clearCart();
+                    } else {
+                        localStorage.removeItem('foodsoon_cart');
+                    }
+                    localStorage.setItem('cravehub_last_user', userData.email || 'guest');
+                }
+                
+                // Hide login button, show user menu
+                loginLink.style.display = 'none';
+                userMenu.style.display = 'flex';
+                
+                // Update greeting with user's first name
+                if (userData.firstName) {
+                    userGreeting.textContent = `Hello, ${userData.firstName}!`;
+                } else if (userData.email) {
+                    userGreeting.textContent = `Hello, ${userData.email.split('@')[0]}!`;
+                } else {
+                    userGreeting.textContent = 'Hello, User!';
+                }
+            } catch (e) {
+                // Invalid user data, clear it
+                localStorage.removeItem('cravehub_user');
+                localStorage.removeItem('cravehub_last_user');
+                showLoginButton();
+            }
+        } else {
+            showLoginButton();
+        }
+    }
+
+    function showLoginButton() {
+        const loginLink = document.getElementById('login-link');
+        const userMenu = document.getElementById('user-menu');
+        
+        loginLink.style.display = 'inline-block';
+        userMenu.style.display = 'none';
+    }
+
+    function handleLogout() {
+        localStorage.removeItem('cravehub_user');
+        localStorage.removeItem('cravehub_last_user');
+        
+        // Clear cart on logout
+        if (window.cartSystem) {
+            window.cartSystem.clearCart();
+        } else {
+            localStorage.removeItem('foodsoon_cart');
+        }
+        
+        showLoginButton();
+        
+        // Show logout confirmation
+        const feedback = document.createElement('div');
+        feedback.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 1000;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        `;
+        feedback.textContent = 'Logged out successfully!';
+        document.body.appendChild(feedback);
+        
+        setTimeout(() => feedback.remove(), 3000);
+    }
+
+    // Setup logout button
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+    // Check authentication state on page load
+    checkAuthenticationState();
+
+    // Listen for storage changes (when user logs in from another tab)
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'cravehub_user') {
+            checkAuthenticationState();
+        }
+    });
+
+    // Likes Counter System
+    class LikesCounterSystem {
+        constructor() {
+            this.storageKey = 'cravehub_ratings';
+            this.displayElement = document.getElementById('total-likes-display');
+            this.animationElement = document.getElementById('likes-animation');
+            this.init();
+        }
+
+        init() {
+            this.updateDisplay();
+            this.setupStorageListener();
+            this.setupClickAnimation();
+        }
+
+        getTotalLikes() {
+            const saved = localStorage.getItem(this.storageKey);
+            const ratings = saved ? JSON.parse(saved) : { likes: 0, dislikes: 0 };
+            return ratings.likes || 0;
+        }
+
+        updateDisplay() {
+            const totalLikes = this.getTotalLikes();
+            if (this.displayElement) {
+                this.animateCounter(parseInt(this.displayElement.textContent) || 0, totalLikes);
+            }
+        }
+
+        animateCounter(from, to) {
+            const duration = 1000; // 1 second
+            const stepTime = 50; // Update every 50ms
+            const steps = duration / stepTime;
+            const increment = (to - from) / steps;
+            let current = from;
+            let step = 0;
+
+            const timer = setInterval(() => {
+                step++;
+                current += increment;
+                
+                if (step >= steps) {
+                    this.displayElement.textContent = to;
+                    clearInterval(timer);
+                } else {
+                    this.displayElement.textContent = Math.floor(current);
+                }
+            }, stepTime);
+        }
+
+        setupStorageListener() {
+            window.addEventListener('storage', (e) => {
+                if (e.key === this.storageKey) {
+                    this.updateDisplay();
+                    this.showFloatingHeart();
+                }
+            });
+        }
+
+        setupClickAnimation() {
+            const likesSection = document.querySelector('.nav-likes');
+            if (likesSection) {
+                likesSection.addEventListener('click', () => {
+                    this.showFloatingHeart();
+                });
+            }
+        }
+
+        showFloatingHeart() {
+            if (!this.animationElement) return;
+
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.className = 'floating-heart';
+            
+            // Random horizontal position around the likes counter
+            const randomX = Math.random() * 60 - 30; // -30px to +30px
+            heart.style.left = `calc(50% + ${randomX}px)`;
+            heart.style.top = '50%';
+            
+            this.animationElement.appendChild(heart);
+            
+            // Remove heart after animation
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 2000);
+        }
+    }
+
+    // Initialize the likes counter system
+    new LikesCounterSystem();
+</script>
+
+    <!-- Add no-results styling -->
+    <style>
+    .no-results {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+    
+    .no-results h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #333;
+    }
+    
+    .no-results p {
+        font-size: 1rem;
+        opacity: 0.8;
+    }
+    
+    /* Social Media Hover Effects */
+    .social-icon:hover {
+        transform: scale(1.2) !important;
+    }
+    
+    .footer-social .social-icon:hover img {
+        box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+    }
+    </style>
+</body>
+</html> 

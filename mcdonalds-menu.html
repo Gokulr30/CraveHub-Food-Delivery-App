@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's Menu - FoodSoon</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .menu-section { max-width: 900px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 18px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+        .menu-title { text-align: center; font-size: 2.2rem; margin-bottom: 18px; }
+        .menu-category-title { font-size: 1.4rem; color: #ff5722; margin-top: 32px; margin-bottom: 18px; text-align:left; }
+        .menu-list { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+        .menu-item { background: #fafafa; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); width: 220px; padding: 16px; text-align: center; transition: box-shadow 0.2s; position: relative; }
+        .menu-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+        .menu-item h4 { margin: 8px 0 4px 0; font-size: 1.1rem; }
+        .menu-item .price { color: #ff5722; font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
+        .back-link { display: block; text-align: center; margin: 32px 0 0 0; color: #ff5722; text-decoration: none; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+        .add-cart-btn, .qty-box { margin-top: 10px; }
+        .add-cart-btn { background: #ff5722; color: #fff; border: none; border-radius: 18px; padding: 6px 18px; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
+        .add-cart-btn:hover { background: #e64a19; }
+        .qty-box { display: flex; align-items: center; justify-content: center; gap: 8px; background: #f0f0f0; border-radius: 16px; padding: 4px 10px; width: fit-content; margin: 10px auto 0 auto; }
+        .qty-btn { background: #ff5722; color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .qty-value { min-width: 24px; text-align: center; font-weight: 600; font-size: 1.1rem; }
+        .cart-value-box { position: absolute; right: 32px; top: 18px; background: #fff; border-radius: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 8px 22px; font-size: 1.1rem; color: #ff5722; font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 10; }
+        .cart-icon { font-size: 1.3rem; }
+    </style>
+</head>
+<body style="background:#f6f6f6;">
+    <header class="navbar" style="position:relative;">
+        <div class="container" style="position:relative;">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">F</div>
+                <span>FoodSoon</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="mcdonalds-menu.html" class="active">Menu</a>
+                <a href="cart.html">Cart</a>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <span class="user-greeting" id="user-greeting">Hello, User!</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </nav>
+            <div class="cart-value-box" id="cart-value-box">
+                <span class="cart-icon">🛒</span>
+                ₹<span id="cart-value">0</span>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="menu-section" id="menu-section">
+            <h1 class="menu-title">McDonald's Menu</h1>
+            <div class="menu-category-title">Veg</div>
+            <div class="menu-list">
+                <div class="menu-item" data-id="channa-burger" data-price="99">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Channa Burger">
+                    <h4>Channa Burger</h4>
+                    <div class="price">₹99</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="veg-zinger" data-price="129">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Veg Zinger">
+                    <h4>Veg Zinger</h4>
+                    <div class="price">₹129</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="paneer-burger" data-price="139">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Paneer Burger">
+                    <h4>Paneer Burger</h4>
+                    <div class="price">₹139</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="corn-burger" data-price="109">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Corn Burger">
+                    <h4>Corn Burger</h4>
+                    <div class="price">₹109</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="aloo-burger" data-price="99">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Aloo Burger">
+                    <h4>Aloo Burger</h4>
+                    <div class="price">₹99</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category-title">Non-Veg</div>
+            <div class="menu-list">
+                <div class="menu-item" data-id="spicy-zinger-burger" data-price="149">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Spicy Zinger Burger">
+                    <h4>Spicy Zinger Burger</h4>
+                    <div class="price">₹149</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="classic-zinger" data-price="139">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Classic Zinger">
+                    <h4>Classic Zinger</h4>
+                    <div class="price">₹139</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="fried-chicken" data-price="179">
+                    <img src="https://b.zmtcdn.com/data/dish_photos/7e9/7e9e2e2b7b7e11eb8e6e7b6b6b6b6b6b.jpg" alt="Fried Chicken">
+                    <h4>Fried Chicken</h4>
+                    <div class="price">₹179</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category-title">Beverages</div>
+            <div class="menu-list">
+                <div class="menu-item" data-id="coke" data-price="49">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/global/brands/coca-cola/coke-hero.png" alt="Coke">
+                    <h4>Coke</h4>
+                    <div class="price">₹49</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="pepsi" data-price="49">
+                    <img src="https://www.pepsico.com/images/album/beverages/pepsi/pepsi-can-330ml.png" alt="Pepsi">
+                    <h4>Pepsi</h4>
+                    <div class="price">₹49</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="mint-lime" data-price="59">
+                    <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2020/04/Virgin-Mojito-Recipe.jpg" alt="Mint Lime">
+                    <h4>Mint Lime</h4>
+                    <div class="price">₹59</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category-title">Snacks</div>
+            <div class="menu-list">
+                <div class="menu-item" data-id="french-fries" data-price="69">
+                    <img src="https://www.simplyrecipes.com/thmb/8QwMmpjRZ3eLaxhUJW6_IgO5KbA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Recipes-French-Fries-LEAD-1-1b0e7e7e7e7e4e7e8e7e7e7e7e7e7e7e.jpg" alt="French Fries">
+                    <h4>French Fries</h4>
+                    <div class="price">₹69</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+                <div class="menu-item" data-id="chicken-popcorn" data-price="89">
+                    <img src="https://www.kfcpakistan.com/images/7e9e2e2b-7b7e-11eb-8e6e-7b6b6b6b6b6b-chicken-popcorn.png" alt="Chicken Popcorn">
+                    <h4>Chicken Popcorn</h4>
+                    <div class="price">₹89</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>
+            </div>
+            <a href="index.html" class="back-link">&larr; Back to Home</a>
+        </section>
+    </main>
+    <script src="script.js"></script>
+    <script>
+    // Initialize cart system for this menu page
+    document.addEventListener('DOMContentLoaded', function() {
+        const cartSystem = window.cartSystem;
+        
+        // Update cart value display when cart changes
+        function updateCartValue() {
+            const total = cartSystem.getCartTotal();
+            const cartValue = document.getElementById('cart-value');
+            if (cartValue) {
+                cartValue.textContent = total;
+            }
+        }
+        
+        // Initial update
+        updateCartValue();
+        
+        // Listen for cart changes
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'foodsoon_cart') {
+                updateCartValue();
+            }
+        });
+        
+        // Authentication State Management
+        function checkAuthenticationState() {
+            const user = localStorage.getItem('cravehub_user');
+            const loginLink = document.getElementById('login-link');
+            const userMenu = document.getElementById('user-menu');
+            const userGreeting = document.getElementById('user-greeting');
+            
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    
+                    // Check if this is a new login session (reset cart for new users)
+                    const lastUser = localStorage.getItem('cravehub_last_user');
+                    if (lastUser !== userData.email || !lastUser) {
+                        // Clear cart for new user login
+                        if (window.cartSystem) {
+                            window.cartSystem.clearCart();
+                        } else {
+                            localStorage.removeItem('foodsoon_cart');
+                        }
+                        localStorage.setItem('cravehub_last_user', userData.email || 'guest');
+                        
+                        // Update cart display
+                        const cartValue = document.getElementById('cart-value');
+                        if (cartValue) {
+                            cartValue.textContent = '0';
+                        }
+                    }
+                    
+                    loginLink.style.display = 'none';
+                    userMenu.style.display = 'flex';
+                    
+                    if (userData.firstName) {
+                        userGreeting.textContent = `Hello, ${userData.firstName}!`;
+                    } else if (userData.email) {
+                        userGreeting.textContent = `Hello, ${userData.email.split('@')[0]}!`;
+                    } else {
+                        userGreeting.textContent = 'Hello, User!';
+                    }
+                } catch (e) {
+                    localStorage.removeItem('cravehub_user');
+                    showLoginButton();
+                }
+            } else {
+                showLoginButton();
+            }
+        }
+
+        function showLoginButton() {
+            const loginLink = document.getElementById('login-link');
+            const userMenu = document.getElementById('user-menu');
+            loginLink.style.display = 'inline-block';
+            userMenu.style.display = 'none';
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('cravehub_user');
+            localStorage.removeItem('cravehub_last_user');
+            if (window.cartSystem) {
+                window.cartSystem.clearCart();
+            } else {
+                localStorage.removeItem('foodsoon_cart');
+            }
+            showLoginButton();
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', handleLogout);
+        checkAuthenticationState();
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'cravehub_user') {
+                checkAuthenticationState();
+            }
+        });
+    });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - CraveHub</title>
+    <link rel="icon" type="image/png" href="logo (2).png">
+    <link rel="shortcut icon" type="image/png" href="logo (2).png">
+    <link rel="apple-touch-icon" href="logo (2).png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .menu-section { max-width: 900px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 18px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+        .menu-title { text-align: center; font-size: 2.2rem; margin-bottom: 18px; }
+        .menu-category-title { font-size: 1.4rem; color: #ff5722; margin-top: 32px; margin-bottom: 18px; text-align:left; }
+        .menu-list { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+        .menu-item { background: #fafafa; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); width: 220px; padding: 16px; text-align: center; transition: box-shadow 0.2s; position: relative; }
+        .menu-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+        .menu-item h4 { margin: 8px 0 4px 0; font-size: 1.1rem; }
+        .menu-item .price { color: #ff5722; font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
+        .back-link { display: block; text-align: center; margin: 32px 0 0 0; color: #ff5722; text-decoration: none; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+        .add-cart-btn, .qty-box { margin-top: 10px; }
+        .add-cart-btn { background: #ff5722; color: #fff; border: none; border-radius: 18px; padding: 6px 18px; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
+        .add-cart-btn:hover { background: #e64a19; }
+        .qty-box { display: flex; align-items: center; justify-content: center; gap: 8px; background: #f0f0f0; border-radius: 16px; padding: 4px 10px; width: fit-content; margin: 10px auto 0 auto; }
+        .qty-btn { background: #ff5722; color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .qty-value { min-width: 24px; text-align: center; font-weight: 600; font-size: 1.1rem; }
+        .cart-value-box { position: absolute; right: 32px; top: 18px; background: #fff; border-radius: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 8px 22px; font-size: 1.1rem; color: #ff5722; font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 10; }
+        .cart-icon { font-size: 1.3rem; }
+    </style>
+</head>
+<body style="background:#f6f6f6;">
+    <header class="navbar" style="position:relative;">
+        <div class="container" style="position:relative;">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">C</div>
+                <span>CraveHub</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="cart.html">Cart <span class="cart-badge" id="cart-badge"></span></a>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <span class="user-greeting" id="user-greeting">Hello, User!</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </nav>
+            <div class="basket-container">
+              <a href="cart.html" style="text-decoration:none;position:relative;">
+                <span class="basket-icon">🛒</span>
+                <span class="basket-badge" id="basket-badge"></span>
+              </a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="menu-section" id="menu-section">
+            <!-- Menu will be rendered here -->
+        </section>
+    </main>
+    <script>
+    // Menu data for each restaurant
+    const menus = {
+        dominos: {
+            title: "Domino's Menu",
+            veg: [
+                {id:'paneer-pizza', name:'Paneer Pizza', price:249, img:'https://www.dominos.co.in/files/items/Paneer_Makhni.jpg'},
+                {id:'green-wave-pizza', name:'Green Wave Pizza', price:199, img:'https://www.dominos.co.in/files/items/Farmhouse.jpg'},
+                {id:'cheese-corn-pizza', name:'Cheese Corn Pizza', price:179, img:'https://www.dominos.co.in/files/items/Corn_&_Cheese.jpg'},
+                {id:'onion-pizza', name:'Onion Pizza', price:159, img:'https://i.pinimg.com/736x/eb/66/72/eb66725b3c28d460650026f64dbf593d.jpg'},
+                {id:'veg-loaded-pizza', name:'Veg Loaded Pizza', price:229, img:'https://i.pinimg.com/1200x/ec/1a/9a/ec1a9a7a3119aea1a67d756e78c759ba.jpg'}
+            ],
+            nonveg: [
+                {id:'golden-chicken-pizza', name:'Golden Chicken Pizza', price:299, img:'https://www.dominos.co.in/files/items/Chicken_Golden_Delight.jpg'},
+                {id:'chicken-pizza', name:'Chicken Pizza', price:249, img:'https://www.dominos.co.in/files/items/Chicken_Sausage.jpg'},
+                {id:'chicken-sausage', name:'Chicken Sausage', price:199, img:'https://www.dominos.co.in/files/items/Chicken_Sausage.jpg'},
+                {id:'pepper-barbeque', name:'Pepper Barbeque', price:219, img:'https://i.pinimg.com/736x/26/1d/8c/261d8cd4d8457f0ecb267e6e4ffad153.jpg'},
+                {id:'chicken-pepperoni', name:'Chicken Pepperoni', price:269, img:'https://i.pinimg.com/1200x/af/4c/cc/af4ccc982a868a629b4026d6557e2f8d.jpg'}
+            ]
+        },
+        pizzahut: {
+            title: "Pizza Hut Menu",
+            veg: [
+                {id:'classic-onion', name:'Classic Onion', price:189, img:'https://i.pinimg.com/1200x/7a/ec/20/7aec20a7932b6b6b332c2c1a084ed766.jpg'},
+                {id:'classic-corn', name:'Classic Corn', price:199, img:'https://i.pinimg.com/736x/1b/22/46/1b2246724bb1c01f5b7ef63e6bbd62a3.jpg'}
+            ],
+            nonveg: [
+                {id:'kadhai-chicken', name:'Kadhai Chicken', price:249, img:'https://i.pinimg.com/736x/b7/68/ad/b768ad875252d4bed5715970582aaf48.jpg'},
+                {id:'royan-spicy-chicken', name:'Royan Spicy Chicken', price:259, img:'https://i.pinimg.com/1200x/90/3e/0b/903e0b364584b7385c843c0ae7693c36.jpg'}
+            ],
+            beverage: [
+                {id:'pepsi', name:'Pepsi', price:49, img:'https://i.pinimg.com/736x/be/27/38/be273814928f6885a49504f6b80ec82f.jpg'},
+                {id:'7up', name:'7up', price:49, img:'https://i.pinimg.com/1200x/bc/27/1f/bc271f17bd54d013fd3aaffc98cfd5ae.jpg'},
+                {id:'coke', name:'Coke', price:49, img:'https://i.pinimg.com/originals/fb/e7/fc/fbe7fc01059f7e44ba80231bcb265e68.png'}
+            ]
+        },
+        lapinoz: {
+            title: "La Pino'z Menu",
+            veg: [
+                {id:'classic-onion', name:'Classic Onion', price:179, img:'https://i.pinimg.com/1200x/7a/ec/20/7aec20a7932b6b6b332c2c1a084ed766.jpg'},
+                {id:'classic-corn', name:'Classic Corn', price:189, img:'https://i.pinimg.com/736x/1b/22/46/1b2246724bb1c01f5b7ef63e6bbd62a3.jpg'}
+            ],
+            nonveg: [
+                {id:'kadhai-chicken', name:'Kadhai Chicken', price:239, img:'https://i.pinimg.com/736x/b7/68/ad/b768ad875252d4bed5715970582aaf48.jpg'},
+                {id:'royan-spicy-chicken', name:'Royan Spicy Chicken', price:249, img:'https://i.pinimg.com/1200x/90/3e/0b/903e0b364584b7385c843c0ae7693c36.jpg'}
+            ],
+            beverage: [
+                {id:'pepsi', name:'Pepsi', price:49, img:'https://i.pinimg.com/736x/be/27/38/be273814928f6885a49504f6b80ec82f.jpg'},
+                {id:'7up', name:'7up', price:49, img:'https://i.pinimg.com/1200x/bc/27/1f/bc271f17bd54d013fd3aaffc98cfd5ae.jpg'},
+                {id:'coke', name:'Coke', price:49, img:'https://i.pinimg.com/originals/fb/e7/fc/fbe7fc01059f7e44ba80231bcb265e68.png'}
+            ]
+        },
+        tastychicken: {
+            title: "Tasty Chicken Menu",
+            items: [
+                {id:'fried-chicken', name:'Fried Chicken', price:180, img:'https://i.pinimg.com/1200x/b8/41/91/b84191de423b70b095a0f495a16d00cc.jpg'},
+                {id:'chicken-lolipop', name:'Chicken Lolipop', price:160, img:'https://i.pinimg.com/736x/e5/cb/e0/e5cbe05f528456cf007e2fd5f26a94ad.jpg'},
+                {id:'butter-chicken', name:'Butter Chicken', price:220, img:'https://i.pinimg.com/736x/8a/d3/c6/8ad3c60d3d4f5d2675959de974a97dce.jpg'},
+                {id:'chilly-chicken', name:'Chilly Chicken', price:200, img:'https://i.pinimg.com/736x/39/c3/04/39c3040e577e670bc46ac67e46825d11.jpg'},
+                {id:'grill-chicken', name:'Grill Chicken', price:210, img:'https://i.pinimg.com/736x/c3/82/53/c3825394eb2358a2b708810eb668a0c7.jpg'}
+            ]
+        },
+        spicychicken: {
+            title: "Spicy Chicken Menu",
+            items: [
+                {id:'masala-chicken', name:'Masala Chicken', price:190, img:'https://i.pinimg.com/1200x/34/9f/76/349f76c6d25489f5bdc6589efc8920a3.jpg'},
+                {id:'chicken-tikka-masala', name:'Chicken Tikka Masala', price:230, img:'https://i.pinimg.com/1200x/96/20/5d/96205d6b985e77865e37994c36e9e333.jpg'},
+                {id:'spicy-chicken-masala', name:'Spicy Chicken Masala', price:210, img:'https://i.pinimg.com/1200x/4c/6e/5a/4c6e5ac126f89c1337b58d9515c9dcf6.jpg'},
+                {id:'tandoori-chicken', name:'Tandoori Chicken', price:240, img:'https://i.pinimg.com/1200x/6d/27/0c/6d270c5961d575b31e79488869e9f363.jpg'},
+                {id:'slow-cooked-grill-chicken', name:'Slow Cooked Grill Chicken', price:250, img:'https://i.pinimg.com/736x/61/81/9f/61819f2976f87a51333444a2f9b923ad.jpg'}
+            ]
+        },
+        redhotchicken: {
+            title: "Red Hot Chicken Menu",
+            items: [
+                {id:'fried-chicken', name:'Fried Chicken', price:180, img:'https://i.pinimg.com/736x/ae/2a/41/ae2a41de25ad11cc19f8323ea838effd.jpg'},
+                {id:'chicken-popcorn', name:'Chicken Popcorn', price:160, img:'https://i.pinimg.com/736x/71/07/04/71070441091fd78037dd5f11ea193a99.jpg'},
+                {id:'grill-chicken', name:'Grill Chicken', price:210, img:'https://i.pinimg.com/1200x/44/02/e5/4402e5754a3cc81b299e87b6777f70ee.jpg'},
+                {id:'shawaya-chicken', name:'Shawaya Chicken', price:220, img:'https://i.pinimg.com/1200x/f7/69/b3/f769b3c80f46d4b0fc98adbdf94a9181.jpg'}
+            ]
+        },
+        cakevally: {
+            title: "Cake Vally Menu",
+            items: [
+                {id:'black-forest', name:'Black Forest', price:150, img:'https://i.pinimg.com/1200x/14/39/f0/1439f0e6be89377bfbbf0802f28f77cf.jpg'},
+                {id:'white-forest', name:'White Forest', price:140, img:'https://i.pinimg.com/736x/14/cf/d3/14cfd37864e29a06ec593aae75ba228a.jpg'},
+                {id:'red-velvet', name:'Red Velvet', price:170, img:'https://i.pinimg.com/1200x/35/3d/69/353d6955814a527482eea2bb02f74670.jpg'},
+                {id:'honey-cake', name:'Honey Cake', price:130, img:'https://i.pinimg.com/1200x/c7/11/3a/c7113adea228d862f0d9dab9359118bf.jpg'},
+                {id:'chocolate-cake', name:'Chocolate Cake', price:160, img:'https://i.pinimg.com/1200x/18/70/f9/1870f98c36340c61a56273df97709cd2.jpg'}
+            ]
+        },
+        germanbakery: {
+            title: "German Bakery Menu",
+            items: [
+                {id:'cookie-dough', name:'Cookie Dough', price:90, img:'https://i.pinimg.com/1200x/c1/bb/be/c1bbbe3d943ca1d70cdae4f2c6ba70fc.jpg'},
+                {id:'chocolate-chip-cookie', name:'Chocolate Chip Cookie', price:100, img:'https://i.pinimg.com/736x/de/4a/52/de4a524a78a57049470717a932423c24.jpg'},
+                {id:'amish-cinnamon-bread', name:'Amish Cinnamon Bread', price:120, img:'https://i.pinimg.com/1200x/88/24/89/882489c010c7531ad6c9fb108ef09eac.jpg'},
+                {id:'german-bread-roll', name:'German Bread Roll', price:110, img:'https://i.pinimg.com/1200x/6d/d1/78/6dd1781db3990b932165901533ff2adb.jpg'}
+            ]
+        },
+        italianbakery: {
+            title: "Italian Bakery Menu",
+            items: [
+                {id:'crostata', name:'Crostata', price:130, img:'https://i.pinimg.com/1200x/83/50/5b/83505b3506bc59c17676e9a498509c13.jpg'},
+                {id:'panna-cotta-cake', name:'Panna Cotta Cake', price:150, img:'https://i.pinimg.com/1200x/14/88/6e/14886eddf4a408e8867fb3971629e969.jpg'},
+                {id:'italian-special-bread', name:'Italian Special Bread', price:120, img:'https://i.pinimg.com/736x/dd/c8/c9/ddc8c9ccda514a6c60d98fcd9a4fa5c0.jpg'},
+                {id:'mouse-cake', name:'Mouse Cake', price:140, img:'https://i.pinimg.com/736x/cf/88/5b/cf885babb4385ca06b252d7b76a3042c.jpg'}
+            ]
+        },
+        kfc: {
+            title: "KFC Menu",
+            items: [
+                {id:'zinger-burger', name:'Zinger Burger', price:149, img:'https://i.pinimg.com/736x/98/3c/d0/983cd01a48bc32e9e095dedbd1033b3c.jpg'},
+                {id:'chicken-bucket', name:'Chicken Bucket', price:399, img:'https://i.pinimg.com/736x/d7/8f/59/d78f592ba0c8386eb977eac591ec1128.jpg'},
+                {id:'hot-wings', name:'Hot Wings', price:179, img:'https://i.pinimg.com/1200x/31/73/59/317359bb8fe672cfcae1fdf4ec1dcb03.jpg'},
+                {id:'popcorn-chicken', name:'Popcorn Chicken', price:129, img:'https://i.pinimg.com/736x/e1/f0/14/e1f014d2568ac57768de453ede2529e2.jpg'},
+                {id:'crispy-strips', name:'Crispy Strips', price:159, img:'https://i.pinimg.com/736x/c0/8a/c7/c08ac7c28c90732dc462019b10a8c303.jpg'},
+                {id:'chicken-roll', name:'Chicken Roll', price:99, img:'https://i.pinimg.com/736x/d9/a0/ac/d9a0ac4688418db504e324cfae909439.jpg'}
+            ]
+        },
+        burgerking: {
+            title: "Burger King Menu",
+            items: [
+                {id:'whopper', name:'Whopper', price:159, img:'https://i.pinimg.com/1200x/d9/1a/e3/d91ae306974c4582120ea2930c5b1242.jpg'},
+                {id:'chicken-king', name:'Chicken King', price:139, img:'https://i.pinimg.com/736x/ee/60/e0/ee60e07eb48fc6612a7d8925cc896909.jpg'},
+                {id:'veg-burger', name:'Veg Burger', price:99, img:'https://i.pinimg.com/1200x/dd/f1/ee/ddf1eea4fec531cf1bd63c9179644e5e.jpg'},
+                {id:'crispy-chicken-burger', name:'Crispy Chicken Burger', price:129, img:'https://i.pinimg.com/736x/c4/3b/23/c43b23ea2a4de971997c4ac323c88475.jpg'},
+                {id:'fries', name:'Fries', price:79, img:'https://i.pinimg.com/1200x/00/d2/9e/00d29e0b64f826751819b7f410ac974a.jpg'}
+            ]
+        },
+        mcdonalds: {
+            title: "McDonald's Menu",
+            items: [
+                {id:'mcchicken', name:'McChicken', price:149, img:'https://i.pinimg.com/1200x/d9/1a/e3/d91ae306974c4582120ea2930c5b1242.jpg'},
+                {id:'mcveggie', name:'McVeggie', price:129, img:'https://i.pinimg.com/736x/ee/60/e0/ee60e07eb48fc6612a7d8925cc896909.jpg'},
+                {id:'filet-o-fish', name:'Filet-O-Fish', price:139, img:'https://i.pinimg.com/1200x/dd/f1/ee/ddf1eea4fec531cf1bd63c9179644e5e.jpg'},
+                {id:'fries', name:'Fries', price:79, img:'https://i.pinimg.com/1200x/00/d2/9e/00d29e0b64f826751819b7f410ac974a.jpg'},
+                {id:'coke', name:'Coke', price:49, img:'https://i.pinimg.com/1200x/60/70/9b/60709bf9dee58b89448c04a6a518b45b.jpg'}
+            ]
+        }
+    };
+    function getRestaurant() {
+        const params = new URLSearchParams(window.location.search);
+        const r = params.get('r');
+        if (r && menus[r]) return r;
+        return 'dominos';
+    }
+    function renderMenu() {
+        const r = getRestaurant();
+        const menu = menus[r];
+        let html = `<h1 class="menu-title">${menu.title}</h1>`;
+        if (menu.veg) {
+            html += `<div class="menu-category-title">Veg Pizza</div><div class="menu-list">`;
+            menu.veg.forEach(item => {
+                html += `<div class="menu-item" data-id="${item.id}" data-price="${item.price}">
+                    <img src="${item.img}" alt="${item.name}">
+                    <h4>${item.name}</h4>
+                    <div class="price">₹${item.price}</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        if (menu.nonveg) {
+            html += `<div class="menu-category-title">Non-Veg Pizza</div><div class="menu-list">`;
+            menu.nonveg.forEach(item => {
+                html += `<div class="menu-item" data-id="${item.id}" data-price="${item.price}">
+                    <img src="${item.img}" alt="${item.name}">
+                    <h4>${item.name}</h4>
+                    <div class="price">₹${item.price}</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        if (menu.beverage) {
+            html += `<div class="menu-category-title">Beverage</div><div class="menu-list">`;
+            menu.beverage.forEach(item => {
+                html += `<div class="menu-item" data-id="${item.id}" data-price="${item.price}">
+                    <img src="${item.img}" alt="${item.name}">
+                    <h4>${item.name}</h4>
+                    <div class="price">₹${item.price}</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        if (menu.items) {
+            html += `<div class="menu-list">`;
+            menu.items.forEach(item => {
+                html += `<div class="menu-item" data-id="${item.id}" data-price="${item.price}">
+                    <img src="${item.img}" alt="${item.name}">
+                    <h4>${item.name}</h4>
+                    <div class="price">₹${item.price}</div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <div class="qty-box" style="display:none;">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        html += `<a href="index.html" class="back-link">&larr; Back to Home</a>`;
+        document.getElementById('menu-section').innerHTML = html;
+    }
+    renderMenu();
+    
+    // Initialize cart system for this menu page
+    document.addEventListener('DOMContentLoaded', function() {
+        const cartSystem = window.cartSystem;
+        
+        // Update cart value display when cart changes
+        function updateCartValue() {
+            const total = cartSystem.getCartTotal();
+            const cartValue = document.getElementById('cart-value');
+            if (cartValue) {
+                cartValue.textContent = total;
+            }
+        }
+        
+        // Initial update
+        updateCartValue();
+        
+        // Listen for cart changes
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'foodsoon_cart') {
+                updateCartValue();
+            }
+        });
+
+        // Authentication State Management
+        function checkAuthenticationState() {
+            const user = localStorage.getItem('cravehub_user');
+            const loginLink = document.getElementById('login-link');
+            const userMenu = document.getElementById('user-menu');
+            const userGreeting = document.getElementById('user-greeting');
+            
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    // Hide login button, show user menu
+                    loginLink.style.display = 'none';
+                    userMenu.style.display = 'flex';
+                    
+                    // Update greeting with user's first name
+                    if (userData.firstName) {
+                        userGreeting.textContent = `Hello, ${userData.firstName}!`;
+                    } else if (userData.email) {
+                        userGreeting.textContent = `Hello, ${userData.email.split('@')[0]}!`;
+                    } else {
+                        userGreeting.textContent = 'Hello, User!';
+                    }
+                } catch (e) {
+                    // Invalid user data, clear it
+                    localStorage.removeItem('cravehub_user');
+                    showLoginButton();
+                }
+            } else {
+                showLoginButton();
+            }
+        }
+
+        function showLoginButton() {
+            const loginLink = document.getElementById('login-link');
+            const userMenu = document.getElementById('user-menu');
+            
+            loginLink.style.display = 'inline-block';
+            userMenu.style.display = 'none';
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('cravehub_user');
+            showLoginButton();
+            
+            // Show logout confirmation
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4caf50;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            `;
+            feedback.textContent = 'Logged out successfully!';
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => feedback.remove(), 3000);
+        }
+
+        // Setup logout button
+        document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+        // Check authentication state on page load
+        checkAuthenticationState();
+
+        // Listen for storage changes (when user logs in from another tab)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'cravehub_user') {
+                checkAuthenticationState();
+            }
+        });
+    });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html> 
